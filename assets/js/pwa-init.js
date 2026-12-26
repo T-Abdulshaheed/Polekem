@@ -159,6 +159,7 @@ window.onload = function () {
   loadState();
   initNoiseSegments();
   initPwaSupport();
+  updateOfflineIndicatorUI();
   updateSoundUI();
   updateFullscreenUI();
   updateTimerUI();
@@ -172,3 +173,22 @@ window.onload = function () {
   translateSubtree(document.body);
   window.dispatchEvent(new Event('pol-app-ready'));
 };
+
+
+function updateOfflineIndicatorUI() {
+  const pill = document.getElementById('offline-status-pill');
+  if (!pill) return;
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  pill.classList.toggle('hidden', !isOffline);
+  pill.classList.toggle('inline-flex', isOffline);
+}
+
+window.addEventListener('online', () => {
+  updateOfflineIndicatorUI();
+  if (typeof showToast === 'function') showToast('پەیوەندیی ئینتەرنێت گەڕایەوە ✓');
+});
+
+window.addEventListener('offline', () => {
+  updateOfflineIndicatorUI();
+  if (typeof showToast === 'function') showToast('ئینتەرنێت پچڕا — داتاکانت لەسەر ئامێرەکە پاشەکەوت دەکرێن');
+});

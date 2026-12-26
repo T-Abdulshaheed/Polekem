@@ -153,10 +153,10 @@ function saveRosterNames() {
   const cls = getActiveClass();
   const raw = document.getElementById('roster-textarea').value;
   let names = raw.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
-  if (!window.__isProAccount && names.length > 10) {
-    names = names.slice(0, 10);
+  if (!window.__isProAccount && names.length > 25) {
+    names = names.slice(0, 25);
     document.getElementById('roster-textarea').value = names.join('\n');
-    showToast('لە وەشانی خۆڕاییدا تەنها ١٠ قوتابی ڕێگەپێدراوە — بۆ زیاتر هەژمارەکەت چالاک بکە');
+    showToast('لە وەشانی خۆڕاییدا تەنها ٢٥ قوتابی ڕێگەپێدراوە — بۆ زیاتر هەژمارەکەت چالاک بکە');
   }
 
   const existingPool = [...cls.students];
@@ -210,7 +210,55 @@ function loadSampleNames() {
 /* =========================================================================
    7. STUDENT POINTS SYSTEM (TOOL 3)
 ========================================================================= */
+const pointsUndoStack = [];
+
+function pushPointsUndoSnapshot(cls) {
+  if (!cls) return;
+  pointsUndoStack.push({
+    classId: cls.id,
+    snapshot: cls.students.map(s => ({ id: s.id, points: Number(s.points) || 0, participations: Number(s.participations) || 0 }))
+  });
+  if (pointsUndoStack.length > 30) pointsUndoStack.shift();
+  updateUndoPointsBtn();
+}
+
+function updateUndoPointsBtn() {
+  const btn = document.getElementById('undo-points-btn');
+  if (!btn) return;
+  const activeId = getActiveClass()?.id;
+  const hasUndo = pointsUndoStack.some(item => item.classId === activeId);
+  btn.disabled = !hasUndo;
+}
+
+function undoLastPointChange() {
+  const cls = getActiveClass();
+  if (!cls) return;
+  for (let i = pointsUndoStack.length - 1; i >= 0; i--) {
+    if (pointsUndoStack[i].classId === cls.id) {
+      const entry = pointsUndoStack.splice(i, 1)[0];
+      const map = new Map(entry.snapshot.map(x => [x.id, x]));
+      cls.students.forEach(s => {
+        const prev = map.get(s.id);
+        if (prev) {
+          s.points = prev.points;
+          s.participations = prev.participations;
+        }
+      });
+      saveState();
+      playUiClick('action');
+      updateHeaderClassUI();
+      renderPointsGrid();
+      renderHomeDashboard();
+      updateUndoPointsBtn();
+      showToast('دوایین گۆڕانکاریی خاڵ گەڕێندرایەوە ↩');
+      return;
+    }
+  }
+  updateUndoPointsBtn();
+}
+
 function renderPointsGrid() {
+  updateUndoPointsBtn();
   const cls = getActiveClass();
   const grid = document.getElementById('points-grid');
   const sortBtn = document.getElementById('sort-points-btn');
@@ -270,6 +318,7 @@ function changeStudentPoints(studentId, delta) {
   const cls = getActiveClass();
   const stu = cls.students.find(s => s.id === studentId);
   if (!stu) return;
+  pushPointsUndoSnapshot(cls);
   stu.points = (Number(stu.points) || 0) + delta;
   if (delta > 0) {
     stu.participations = (Number(stu.participations) || 0) + 1;
@@ -296,6 +345,7 @@ function resetClassPoints() {
     'سفرکردنەوەی خاڵەکان',
     `دڵنیایت لە سفرکردنەوەی خاڵی هەموو قوتابییانی پۆلی «${cls.title}»؟`,
     () => {
+      pushPointsUndoSnapshot(cls);
       cls.students.forEach(s => {
         s.points = 0;
         s.participations = 0;
@@ -359,6 +409,7 @@ function awardPointToGroup(groupIdx) {
   const members = cls.groups && cls.groups[groupIdx];
   if (!Array.isArray(members) || members.length === 0) return;
 
+  pushPointsUndoSnapshot(cls);
   const memberNames = new Set(members);
   cls.students.forEach(s => {
     if (memberNames.has(s.name)) {

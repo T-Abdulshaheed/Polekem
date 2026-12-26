@@ -10,8 +10,8 @@ html, body {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #F8F7FA;
-  color: #1F1D2B;
+  background: #F4F7FF;
+  color: #202438;
   font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
 }
 
@@ -56,7 +56,7 @@ html, body {
 /* Clean airy SaaS cards inspired by modern educational dashboards */
 .calm-card {
   background: #FFFFFF;
-  border: 1px solid #EAE7F2;
+  border: 1px solid #E4E8FA;
   box-shadow: 0 4px 20px -8px rgba(45, 36, 82, 0.06), 0 1px 3px rgba(45, 36, 82, 0.03);
 }
 
@@ -74,7 +74,7 @@ html, body {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #59449F;
+  background: #5D63E8;
 }
 
 /* Tactile smartboard button transitions */
@@ -87,21 +87,21 @@ html, body {
 
 /* Slide-over navigation drawer items (Clean light sidebar matching modern EdTech design) */
 .nav-tab {
-  color: #4E4C60;
+  color: #4B5168;
   border: 1px solid transparent;
   width: 100%;
   justify-content: flex-start;
   text-align: right;
 }
 .nav-tab:hover:not(.nav-tab-active) {
-  background: #F4F1FA;
-  color: #1F1D2B;
+  background: #F0F3FF;
+  color: #202438;
 }
 .nav-tab-active {
-  background: #F0EBF8;
-  color: #59449F !important;
-  border-color: #E2D9F3;
-  box-shadow: 0 2px 8px -4px rgba(89, 68, 159, 0.22);
+  background: #EEF0FF;
+  color: #5D63E8 !important;
+  border-color: #D4D9FB;
+  box-shadow: 0 2px 8px -4px rgba(93, 99, 232, 0.22);
 }
 #nav-drawer-backdrop {
   background: rgba(31, 29, 43, 0.22);
@@ -361,19 +361,19 @@ html[dir="ltr"] .cert-footer-date {
 }
 
 .mobile-nav-item {
-  color: #6B697B;
+  color: #6E748C;
   border: 1px solid transparent;
 }
 
 .mobile-nav-item:hover:not(.mobile-nav-active) {
-  background: #F4F1FA;
-  color: #1F1D2B;
+  background: #F0F3FF;
+  color: #202438;
 }
 
 .mobile-nav-active {
-  background: #F0EBF8;
-  color: #59449F !important;
-  border-color: #E2D9F3;
+  background: #EEF0FF;
+  color: #5D63E8 !important;
+  border-color: #D4D9FB;
 }
 
 .tab-panel {

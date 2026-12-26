@@ -31,7 +31,7 @@ const firebaseConfig = {
 };
 
 const SECTION_COLORS = {
-  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#59449F" },
+  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#5D63E8" },
   emerald: { bg: "#ECFDF5", text: "#065F46", dot: "#10B981" },
   amber: { bg: "#FFFBEB", text: "#92400E", dot: "#D97706" },
   sienna: { bg: "#FEF2F2", text: "#7E2E22", dot: "#991B1B" },
@@ -331,8 +331,15 @@ window.__onLocalStateChanged = () => {
   if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
   syncDebounceTimer = setTimeout(() => {
     pushLocalStateToCloud(false);
-  }, 700);
+  }, 3500);
 };
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && currentUser && isSubscriptionUnlocked && hasPendingCloudWrite) {
+    if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
+    pushLocalStateToCloud(false);
+  }
+});
 
 window.addEventListener("online", () => {
   if (currentUser && isSubscriptionUnlocked && hasPendingCloudWrite) {
@@ -541,7 +548,7 @@ if (activationCodeForm) {
 
     activationSubmitBtn.disabled = true;
     activationStatusEl.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
-    activationStatusEl.style.color = "#59449F";
+    activationStatusEl.style.color = "#5D63E8";
 
     try {
       const codeRef = doc(db, "activationCodes", code);
@@ -669,7 +676,7 @@ if (userAuthForm) {
 
     userAuthSubmitBtn.disabled = true;
     userAuthStatus.textContent = authMode === "signup" ? "خەریکی دروستکردنی هەژمارە..." : "خەریکی چوونەژوورەوەیە...";
-    userAuthStatus.style.color = "#59449F";
+    userAuthStatus.style.color = "#5D63E8";
 
     try {
       if (authMode === "signup") {
@@ -1083,7 +1090,7 @@ function renderMyFeedbackItems(items) {
     const tInfo = getFeedbackTypeBadge(item.type);
     const sInfo = getFeedbackStatusBadge(item.status);
     const card = document.createElement("div");
-    card.className = "rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-3.5 space-y-2";
+    card.className = "rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] p-3.5 space-y-2";
 
     const top = document.createElement("div");
     top.className = "flex flex-wrap items-center justify-between gap-1.5";
@@ -1160,7 +1167,7 @@ if (feedbackForm) {
     if (feedbackSubmitBtn) feedbackSubmitBtn.disabled = true;
     if (feedbackStatusMsg) {
       feedbackStatusMsg.textContent = "خەریکی ناردنی فیدباکە...";
-      feedbackStatusMsg.style.color = "#59449F";
+      feedbackStatusMsg.style.color = "#5D63E8";
     }
 
     try {
@@ -1230,7 +1237,7 @@ if (panelActForm) {
     if (panelActBtn) panelActBtn.disabled = true;
     if (panelActStatus) {
       panelActStatus.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
-      panelActStatus.style.color = "#59449F";
+      panelActStatus.style.color = "#5D63E8";
     }
 
     try {

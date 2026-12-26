@@ -9,8 +9,8 @@
   "orientation": "any",
   "dir": "rtl",
   "lang": "ckb",
-  "theme_color": "#59449F",
-  "background_color": "#F8F7FA",
+  "theme_color": "#5D63E8",
+  "background_color": "#F4F7FF",
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",

@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#59449F" />
+  <meta name="theme-color" content="#5D63E8" />
   <meta name="description" content="پۆلەکەم بۆ تەختەی زیرەک بە زمانی کوردی - مامۆستا عبدالشهید" />
   <link id="pwa-favicon" rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
@@ -32,7 +32,7 @@
 
 <body>
   <!-- ==================== MANDATORY TEACHER LOGIN GATE ==================== -->
-  <div id="auth-gate" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #F2EDFA 0%, #F8F7FA 55%, #F1EFF7 100%);">
+  <div id="auth-gate" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #EEF2FF 0%, #F4F7FF 55%, #EBF0FF 100%);">
     <!-- Compact Language Switcher on Login/Activation Gate -->
     <div id="gate-lang-wrap" class="fixed top-4 left-4 z-50">
       <div class="relative">
@@ -198,7 +198,7 @@
   <!-- ==================== MAIN APPLICATION SHELL ==================== -->
   <div id="app-shell" class="hidden">
     <!-- Single Slim Calm Header Bar -->
-    <header class="shrink-0 bg-white border-b border-[#EAE7F2] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-20">
+    <header class="shrink-0 bg-white border-b border-[#E4E8FA] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-20">
       <!-- Right (RTL Start): Menu Button + Active Section Title -->
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button id="drawer-toggle-btn" type="button" onclick="playUiClick('action'); openNavDrawer();" aria-label="کردنەوەی مینیو"
@@ -226,6 +226,13 @@
 
       <!-- Left (RTL End): Running Timer (when active) + Fullscreen + Account -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Offline Local-Save Indicator Pill (Visible automatically when offline) -->
+        <div id="offline-status-pill" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-black text-[11px] sm:text-xs shadow-xs" title="داتاکانت لەسەر ئامێرەکە پاشەکەوت دەکرێن">
+          <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span class="hidden md:inline">بێ ئینتەرنێت (پاشەکەوتی ناوخۆیی)</span>
+          <span class="md:hidden">بێ ئینتەرنێت</span>
+        </div>
+
         <!-- Mini Running Timer Indicator -->
         <button id="header-mini-timer" onclick="playUiClick('tab'); switchTab('timer');" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm hover:bg-amber-100 smart-btn shadow-xs">
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
@@ -275,10 +282,10 @@
     <main id="main-workspace" class="px-3 sm:px-5 py-3">
 
       <!-- Always-Visible Activation Strip for Unactivated Accounts (Shown in Every Section) -->
-      <div id="free-activation-banner" class="hidden shrink-0 mb-2.5 rounded-2xl bg-gradient-to-l from-[#59449F] to-[#463480] text-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div id="free-activation-banner" class="hidden shrink-0 mb-2.5 rounded-2xl bg-gradient-to-l from-[#5D63E8] to-[#4A50D4] text-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
         <div class="flex items-center gap-2 min-w-0 text-xs sm:text-sm font-extrabold">
           <span class="shrink-0">🔑</span>
-          <span id="free-banner-text" class="truncate">وەشانی خۆڕایی (١ پۆل • ١٠ قوتابی • ٢ گرووپ) — بۆ کردنەوەی هەموو بەشەکان هەژمارەکەت چالاک بکە</span>
+          <span id="free-banner-text" class="truncate">وەشانی خۆڕایی (١ پۆل • ٢٥ قوتابی • ٢ گرووپ) — بۆ کردنەوەی هەموو بەشەکان هەژمارەکەت چالاک بکە</span>
         </div>
         <button type="button" onclick="playUiClick('action'); switchTab('activate');"
           class="smart-btn shrink-0 px-3.5 py-1.5 rounded-xl bg-white hover:bg-calm-tealSoft text-calm-tealDark font-black text-xs shadow-xs">
@@ -514,7 +521,7 @@
 
               <!-- Card 9: Daily Posts (Kurdish only) -->
               <button id="home-card-posts" type="button" onclick="playUiClick('tab'); switchTab('posts');"
-                class="smart-btn text-start rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
+                class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
                 </div>
@@ -528,7 +535,7 @@
 
               <!-- Card 10: Feedback -->
               <button id="home-card-feedback" type="button" onclick="playUiClick('tab'); switchTab('feedback');"
-                class="smart-btn text-start rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
+                class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 </div>
@@ -730,7 +737,10 @@
               <h2 class="text-xl sm:text-2xl font-black text-calm-ink">خاڵی قوتابییان</h2>
               <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-0.5">هەموو خاڵەکان لە وێبگەڕدا دەمێننەوە لە وانەیەک بۆ وانەیەکی تر.</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="undo-points-btn" onclick="undoLastPointChange();" disabled class="smart-btn px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 disabled:opacity-40 disabled:cursor-not-allowed text-amber-900 border border-amber-200 font-extrabold text-xs sm:text-sm" title="گەڕانەوە بۆ دوایین گۆڕانکاریی خاڵ">
+                ↩ گەڕانەوە
+              </button>
               <button id="sort-points-btn" onclick="playUiClick('action'); toggleSortPoints();" class="smart-btn px-4 py-2 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs sm:text-sm">
                 ڕیزکردن بەپێی خاڵ
               </button>
@@ -1149,7 +1159,7 @@
             <form id="panel-activation-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <input id="panel-activation-code-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" required
                 placeholder="P1Y-XXXX-XXXX"
-                class="flex-1 rounded-2xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-4 py-3 text-center text-base sm:text-lg font-black tracking-widest uppercase bg-[#FAF9FC] font-mono" />
+                class="flex-1 rounded-2xl border-2 border-[#E4E8FA] focus:border-calm-teal outline-none px-4 py-3 text-center text-base sm:text-lg font-black tracking-widest uppercase bg-[#FAF9FC] font-mono" />
               <button type="submit" id="panel-activation-submit-btn"
                 class="smart-btn px-7 py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20 shrink-0">
                 چالاککردن ✓
@@ -1224,7 +1234,7 @@
 
     <!-- Mobile Bottom Navigation Bar (Visible only on phones < 768px) -->
     <nav id="mobile-bottom-nav" aria-label="گەڕانی خێرای مۆبایل"
-      class="md:hidden shrink-0 bg-white/95 backdrop-blur-md border-t border-[#EAE7F2] px-1.5 pt-1.5 z-30">
+      class="md:hidden shrink-0 bg-white/95 backdrop-blur-md border-t border-[#E4E8FA] px-1.5 pt-1.5 z-30">
       <div class="grid grid-cols-5 gap-1">
         <button type="button" data-mobile-tab="home" onclick="playUiClick('tab'); switchTab('home');"
           class="mobile-nav-item smart-btn flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 min-h-[52px] text-[11px] font-extrabold">
@@ -1262,7 +1272,7 @@
 
   <!-- ==================== RIGHT SLIDE-OVER NAVIGATION DRAWER ==================== -->
   <div id="nav-drawer-backdrop" onclick="closeNavDrawer();" class="hidden fixed inset-0 z-40 opacity-0"></div>
-  <aside id="nav-drawer" aria-label="مینیوی سەرەکی" class="fixed top-0 right-0 bottom-0 z-50 w-[292px] sm:w-[316px] max-w-[86vw] bg-[#FCFBFD] border-l border-[#EAE7F2] shadow-xl flex flex-col drawer-closed">
+  <aside id="nav-drawer" aria-label="مینیوی سەرەکی" class="fixed top-0 right-0 bottom-0 z-50 w-[292px] sm:w-[316px] max-w-[86vw] bg-[#FCFBFD] border-l border-[#E4E8FA] shadow-xl flex flex-col drawer-closed">
     <!-- Drawer Header -->
     <div class="shrink-0 px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
@@ -1363,7 +1373,7 @@
       </div>
 
       <!-- Admin-Only Panel Link (Visible strictly for Admin email) -->
-      <div id="admin-nav-wrap" class="hidden pt-2 border-t border-[#EAE7F2]">
+      <div id="admin-nav-wrap" class="hidden pt-2 border-t border-[#E4E8FA]">
         <a href="./admin.html" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-black bg-calm-tealSoft text-calm-tealDark hover:opacity-90">
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>پانێڵی بەڕێوەبردن</span>
@@ -1372,7 +1382,7 @@
     </nav>
 
     <!-- Drawer Footer Utilities & Credit -->
-    <div class="shrink-0 p-3.5 border-t border-[#EAE7F2] bg-[#F8F7FA] space-y-2">
+    <div class="shrink-0 p-3.5 border-t border-[#E4E8FA] bg-[#F4F7FF] space-y-2">
       <button type="button" onclick="playUiClick('add'); closeNavDrawer(); openAddClassModal();"
         class="smart-btn w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-xs sm:text-sm shadow-xs">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>

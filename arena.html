@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#59449F">
+<meta name="theme-color" content="#5D63E8">
 <title>ساحة المسابقات</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --bg:#F8F7FA;
+  --bg:#F4F7FF;
   --surface:rgba(255,255,255,0.96);
-  --tx:#1F1D2B;
-  --mut:#6B697B;
-  --teal:#59449F;
-  --teal-dark:#463480;
-  --teal-soft:#F0EBF8;
+  --tx:#202438;
+  --mut:#6E748C;
+  --teal:#5D63E8;
+  --teal-dark:#4A50D4;
+  --teal-soft:#EEF0FF;
   --sienna:#7E2E22;
   --sienna-dark:#5C1F16;
   --gold:#C89236;
   --beige:#FCF7EC;
   --line:rgba(203,213,225,0.78);
-  --cyan:#59449F;
+  --cyan:#5D63E8;
   --ok:#059669;
   --bad:#DC2626;
   --warn:#D97706;
@@ -43,7 +43,7 @@ body{
   overflow:hidden;
 }
 html:fullscreen,body:fullscreen{
-  background:radial-gradient(circle at top right,#F2EDFA 0%,#F8F7FA 55%,#F1EFF7 100%);
+  background:radial-gradient(circle at top right,#EEF2FF 0%,#F4F7FF 55%,#EBF0FF 100%);
 }
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:rgba(226,232,240,0.45);border-radius:9999px}
@@ -104,10 +104,10 @@ header .tabs:first-of-type .btn:hover:not(.on){
   transform:none;
 }
 header .tabs:first-of-type .btn.on{
-  background:linear-gradient(135deg,#59449F 0%,#4A3685 100%);
+  background:linear-gradient(135deg,#5D63E8 0%,#4A50D4 100%);
   color:#FFFFFF;
   border-color:rgba(255,255,255,0.12);
-  box-shadow:0 6px 14px -4px rgba(89,68,159,0.42);
+  box-shadow:0 6px 14px -4px rgba(93,99,232,0.42);
 }
 
 .row{justify-content:center;margin:8px 0}
@@ -128,10 +128,10 @@ header .tabs:first-of-type .btn.on{
 .btn:hover{background:#E2E8F0}
 .btn:active{transform:scale(0.97)}
 .btn.on,.btn.p{
-  background:linear-gradient(135deg,#59449F 0%,#463480 100%);
+  background:linear-gradient(135deg,#5D63E8 0%,#4A50D4 100%);
   color:#FFFFFF;
   border-color:transparent;
-  box-shadow:0 6px 16px -4px rgba(89,68,159,0.34);
+  box-shadow:0 6px 16px -4px rgba(93,99,232,0.34);
 }
 .btn.on:hover,.btn.p:hover{opacity:0.95}
 .btn.ok{
@@ -201,7 +201,7 @@ main{
   background:#F8FAFC;
   color:var(--tx);
   border:2px solid rgba(226,232,240,0.95);
-  border-top:5px solid #59449F;
+  border-top:5px solid #5D63E8;
   border-radius:18px;
   box-shadow:0 2px 8px rgba(22,37,43,0.04);
   padding:10px 10px 9px;
@@ -212,7 +212,7 @@ main{
   max-width:210px;
   flex:1;
 }
-.g:hover{border-color:rgba(89,68,159,0.4);background:#FFFFFF}
+.g:hover{border-color:rgba(93,99,232,0.4);background:#FFFFFF}
 .g:nth-child(2){border-top-color:#059669}
 .g:nth-child(3){border-top-color:#C89236}
 .g:nth-child(4){border-top-color:#7E2E22}
@@ -221,9 +221,9 @@ main{
 .g:nth-child(7){border-top-color:#B45309}
 .g:nth-child(8){border-top-color:#6D28D9}
 .g.turn{
-  background:linear-gradient(180deg,#F5F1FC 0%,#FFFFFF 100%);
+  background:linear-gradient(180deg,#F0F3FF 0%,#FFFFFF 100%);
   border-color:var(--teal);
-  box-shadow:0 8px 20px -8px rgba(89,68,159,0.32),0 0 0 2px rgba(89,68,159,0.18);
+  box-shadow:0 8px 20px -8px rgba(93,99,232,0.32),0 0 0 2px rgba(93,99,232,0.18);
 }
 .g .av,.g .nm{display:inline-block;vertical-align:middle}
 .g .av{font-size:clamp(18px,1.7vw,24px)}
@@ -379,7 +379,7 @@ main{
   align-items:center;
   background:var(--teal-soft);
   color:var(--teal-dark);
-  border:1px solid rgba(89,68,159,0.2);
+  border:1px solid rgba(93,99,232,0.2);
   font-weight:900;
   border-radius:999px;
   padding:4px 16px;
@@ -569,7 +569,7 @@ main{
 .opt:disabled{cursor:default}
 .opt b{
   background:linear-gradient(135deg,#FDE68A 0%,#C89236 100%);
-  color:#1F1D2B;
+  color:#202438;
   border-radius:12px;
   width:1.65em;
   height:1.65em;
@@ -657,6 +657,7 @@ main{
 <h3>أسئلة <span id="qmn"></span> (<span id="qc"></span>) — السؤال • الإجابة • الدرجة • زمن خاص • المجموعة</h3>
 <div class="ql" id="ql"></div>
 <div class="row" style="justify-content:flex-start"><button class="btn p" id="addq">+ سؤال</button><button class="btn no" id="delall">🗑 حذف كل الأسئلة</button><button class="btn" id="exp">⬇ تصدير JSON</button><button class="btn" id="imp">⬆ استيراد JSON</button><input type="file" id="file" accept=".json" hidden></div>
+<h3>📚 بنوك أسئلة جاهزة (تحميل بنقرة واحدة)</h3><div class="row" id="ready_banks" style="justify-content:flex-start;gap:8px"><button type="button" class="btn" data-bank="ar_gram">📖 اللغة العربية (الصفوف 6–8)</button><button type="button" class="btn" data-bank="ku_sci">🌍 زانیاری گشتی و زانست (کوردی)</button><button type="button" class="btn" data-bank="math_fast">🔢 رياضيات سريعة</button><button type="button" class="btn" data-bank="en_school">🇬🇧 English Quiz</button></div>
 <h3 id="bulkh"></h3><textarea id="bulk" rows="3"></textarea>
 <div class="row" style="justify-content:flex-start"><button class="btn" id="bulkb">إضافة</button></div>
 <div class="row" style="justify-content:space-between"><div class="row" style="margin:0"><button class="btn no" id="rst">إعادة تعيين المسابقة</button><button class="btn no" id="fac">ضبط المصنع</button></div><button class="btn p big" id="sclose">حفظ وإغلاق</button></div>
@@ -671,7 +672,7 @@ main{
 /* ===== البيانات (البنية: المنصة ← الأنواع ← مجموعات/أسئلة) ===== */
 const $=s=>document.querySelector(s),E=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e};
 const uid=()=>Math.random().toString(36).slice(2,9),TAU=Math.PI*2;
-const AV=['🦉','🤖','🧑‍🚀','🦁','🦊','🐼','🧑‍🔬','🦅'],PAL=['#59449F','#2A7B76','#D9822B','#7E2E22','#2B6CB0','#0F766E','#C89236'],TL=[['#59449F','#463480'],['#2A7B76','#1D5955'],['#C89236','#9E6F20'],['#7E2E22','#5C1F16'],['#2B6CB0','#1E4E8C'],['#0F766E','#115E59'],['#B45309','#853C06']];
+const AV=['🦉','🤖','🧑‍🚀','🦁','🦊','🐼','🧑‍🔬','🦅'],PAL=['#5D63E8','#2A7B76','#D9822B','#7E2E22','#2B6CB0','#0F766E','#C89236'],TL=[['#5D63E8','#4A50D4'],['#2A7B76','#1D5955'],['#C89236','#9E6F20'],['#7E2E22','#5C1F16'],['#2B6CB0','#1E4E8C'],['#0F766E','#115E59'],['#B45309','#853C06']];
 const DQ=[['ما إعراب كلمة «الطالبُ» في: جاء الطالبُ؟','فاعل مرفوع وعلامة رفعه الضمة',5],['ما جمع كلمة «كتاب»؟','كُتُب',5],['ما ضد كلمة «كريم»؟','بخيل',5],['ما نوع الجملة: «العلمُ نورٌ»؟','جملة اسمية',5],['ما فعل الأمر من «يكتبُ»؟','اكتبْ',10],['على أي حرف تُكتب الهمزة في «مسؤول»؟','على الواو',10],['ما أداة التشبيه في: العلمُ كالنورِ؟','الكاف',5],['من قائل: «على قدرِ أهلِ العزمِ تأتي العزائمُ»؟','المتنبي',10],['ما المثنى من كلمة «طالب» في حالة الرفع؟','طالبان',5],['ما علامة نصب جمع المؤنث السالم؟','الكسرة نيابةً عن الفتحة',10]];
 const DQN=[['ما جمع «مدرسة»؟','مدارس',5],['ما مفرد «رجال»؟','رجل',5],['ما مرادف «الجميل»؟','الحسن / البديع',5],['ما ضد «القريب»؟','البعيد',5],['ما نوع الواو في «كتبوا»؟','واو الجماعة',10],['ما المصدر من «استخرج»؟','استخراج',10],['ما إعراب «الكتابَ» في: قرأتُ الكتابَ؟','مفعول به منصوب',10],['أكمل المثل: الصديقُ وقتَ …','الضيق',5],['ما نوع الخبر في: الطلابُ في الصف؟','شبه جملة',15],['ما علامة رفع المثنى؟','الألف',10],['ما الفعل المضارع من «ذهبَ»؟','يذهبُ',5],['ما نوع الأسلوب: لا تُهمِلْ واجبَك؟','نهي',15]];
 const MG=()=>['الأولى','الثانية','الثالثة'].map((n,i)=>({id:uid(),name:'المجموعة '+n,av:AV[i],score:0}));
@@ -733,7 +734,7 @@ const DT=[
 ['الحد الأقصى 8 مجموعات','Maximum 8 groups','زۆرترین ٨ گروپ'],['الحد الأقصى 12 مجالًا','Maximum 12 domains','زۆرترین ١٢ بوار'],['أضف مجالًا أولًا','Add a domain first','سەرەتا بوارێک زیاد بکە'],['ملف غير صالح','Invalid file','فایلەکە دروست نییە'],
 ['تم الاستبدال','Replaced','گۆڕدرا'],['لا توجد أسئلة للحذف','No questions to delete','هیچ پرسیارێک نییە بۆ سڕینەوە'],['تمت إعادة التعيين','Reset done','ڕێکخرایەوە'],
 ['إرجاع كل أسئلة هذا النوع وتصفير درجاته؟','Return all questions of this type and reset its scores?','هەموو پرسیارەکانی ئەم جۆرە بگەڕێنرێنەوە و نمرەکانی سفر بکرێنەوە؟'],
-['ضبط المصنع سيحذف كل المجموعات والأسئلة. متأكد؟','Factory reset will delete all groups and questions. Sure?','گەڕاندنەوە بۆ کارگە هەموو گروپ و پرسیارەکان دەسڕێتەوە. دڵنیایت؟']];
+['ضبط المصنع سيحذف كل المجموعات والأسئلة. متأكد؟','Factory reset will delete all groups and questions. Sure?','گەڕاندنەوە بۆ کارگە هەموو گروپ و پرسیارەکان دەسڕێتەوە. دڵنیایت؟'],['📚 بنوك أسئلة جاهزة (تحميل بنقرة واحدة)','📚 Ready Question Banks (One-Click Load)','📚 بانکی پرسیاری ئامادە (بە یەک کلیک)'],['📖 اللغة العربية (الصفوف 6–8)','📖 Arabic Language (Grades 6–8)','📖 زمانی عەرەبی (پۆلەکانی ٦–٨)'],['🔢 رياضيات سريعة','🔢 Quick Math','🔢 بیرکاری خێرا'],['تم تحميل بنك الأسئلة الجاهز بنجاح ✓','Ready question bank loaded ✓','بانکی پرسیاری ئامادە بە سەرکەوتوویی بار کرا ✓']];
 const PP=[
 [/^السؤال (\d+)$/,'Question $1','پرسیاری $1'],[/^⭐ (\d+) درجة$/,'⭐ $1 pts','⭐ $1 نمرە'],[/^المتبقي (\d+) من (\d+)$/,'Remaining $1 of $2','ماوە $1 لە $2'],
 [/^الإجابة: ([\s\S]*)$/,'Answer: $1','وەڵام: $1'],[/^💡 الإجابة: ([\s\S]*)$/,'💡 Answer: $1','💡 وەڵام: $1'],
@@ -761,7 +762,7 @@ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trT(m.t
 let AC=null;
 function beep(f,d=.12,t='sine',v=.15,w=0){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
 const sWin=()=>[523,659,784,1046].forEach((f,i)=>beep(f,.25,'triangle',.18,i*.12));
-function confetti(N=180){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:N},()=>({x:c.width/2+(Math.random()-.5)*300,y:c.height*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*18-4,s:6+Math.random()*8,r:Math.random()*6,c:['#FDE68A','#C89236','#59449F','#7E2E22','#10B981','#FFFFFF'][Math.floor(Math.random()*5)]}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function confetti(N=180){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:N},()=>({x:c.width/2+(Math.random()-.5)*300,y:c.height*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*18-4,s:6+Math.random()*8,r:Math.random()*6,c:['#FDE68A','#C89236','#5D63E8','#7E2E22','#10B981','#FFFFFF'][Math.floor(Math.random()*5)]}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
 
 /* ===== الواجهة ===== */
 const shown={};
@@ -783,7 +784,7 @@ $('#wc').onclick=()=>$('#wm').classList.remove('on');
 /* ===== العجلة ===== */
 const cv=$('#wheel'),cx=cv.getContext('2d');let rot=0,spinning=false;
 function size(){const a=$('#wa'),s=Math.max(120,Math.floor(Math.min(a.clientWidth,a.clientHeight)-10)),d=devicePixelRatio||1;$('#ww').style.width=$('#ww').style.height=s+'px';cv.width=cv.height=Math.round(s*d);draw()}
-function draw(){const s=cv.width,c=s/2,R=c*.95,L=avail(),n=L.length;cx.clearRect(0,0,s,s);cx.beginPath();cx.arc(c,c,R+s*.015,0,TAU);cx.fillStyle='#1F1D2B';cx.fill();
+function draw(){const s=cv.width,c=s/2,R=c*.95,L=avail(),n=L.length;cx.clearRect(0,0,s,s);cx.beginPath();cx.arc(c,c,R+s*.015,0,TAU);cx.fillStyle='#202438';cx.fill();
 if(!n){cx.beginPath();cx.arc(c,c,R,0,TAU);cx.fillStyle='#E5EAEB';cx.fill();cx.fillStyle='#334155';cx.textAlign='center';cx.font=`800 ${s*.055}px Vazirmatn, "Noto Sans Arabic", sans-serif`;cx.fillText(T('لا أسئلة متاحة'),c,c+s*.02);return}
 const a=TAU/n;for(let i=0;i<n;i++){let k=i%PAL.length;if(i===n-1&&n>1&&k===0)k=3;cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,R,rot+i*a,rot+(i+1)*a);cx.closePath();
 const g=cx.createRadialGradient(c,c,R*.15,c,c,R);g.addColorStop(0,PAL[k]+'cc');g.addColorStop(1,PAL[k]);cx.fillStyle=g;cx.fill();cx.strokeStyle='#FFFFFF';cx.lineWidth=Math.max(2,s*.0045);cx.stroke();
@@ -916,6 +917,73 @@ $('#fac').onclick=()=>ask('ضبط المصنع سيحذف كل المجموعا�
 $('#sclose').onclick=()=>{$('#sm').classList.remove('on');save();ui()};
 window.addEventListener('message',e=>{if(!e.data)return;if(e.data.type==='arena-set-lang'){applyExternalLang(e.data.lang);return}if(e.data.type==='arena-reload-from-storage'){if(!$('#qm').classList.contains('on')&&!spinning&&!GS.q&&!$('#sm').classList.contains('on')){S=loadArenaS();ui();size()}}});
 document.fonts&&document.fonts.ready.then(draw);
+
+/* ===== بنوك الأسئلة الجاهزة (Ready Question Banks) ===== */
+const READY_BANKS = {
+  ar_gram: [
+    ['ما إعراب كلمة «المعلمُ» في جملة: شرحَ المعلمُ الدرسَ؟',['مفعول به','فاعل مرفوع','مبتدأ','خبر'],1,5],
+    ['ما جمع كلمة «قلم»؟',['أقلام','قلمات','قلمون','مقالم'],0,5],
+    ['أي الكلمات التالية فعل أمر؟',['يكتبُ','كتبَ','اكتبْ','كاتب'],2,5],
+    ['ما المثنى من كلمة «شجرة» في حالة الرفع؟',['شجرتين','شجرات','شجرتان','أشجار'],2,5],
+    ['ما نوع الجملة: «الشمسُ مشرقةٌ»؟',['جملة فعلية','جملة اسمية','شبه جملة','أسلوب نداء'],1,5],
+    ['ما ضد كلمة «الشجاعة»؟',['الكرم','الجبن','الصدق','الأمانة'],1,5],
+    ['ما علامة نصب جمع المؤنث السالم؟',['الفتحة','الضمة','الكسرة','الألف'],2,10],
+    ['في أي كلمة كُتبت الهمزة المتوسطة على الألف؟',['بئر','سأل','مؤمن','قارئ'],1,10]
+  ],
+  ku_sci: [
+    ['گەورەترین هەسارەی کۆمەڵەی خۆر کامەیە؟',['مەریخ','موشتەری','زوحەل','زەوی'],1,5],
+    ['ئاو لە چ دوو توخمێک پێکدێت؟',['هایدرۆجین و ئۆکسجین','کاربۆن و نایترۆجین','ئاسن و زێڕ','کالیسیۆم و سۆدیۆم'],0,5],
+    ['بەرزترین چیای جیهان کامەیە؟',['قەندیل','ئێڤەرێست','کلیمانجارۆ','ئەڵپ'],1,5],
+    ['چەند کیشوەر لەسەر گۆی زەوی هەیە؟',['٥ کیشوەر','٦ کیشوەر','٧ کیشوەر','٨ کیشوەر'],2,5],
+    ['کام ئەندام خوێن بۆ هەموو لەش پاڵ دەنێت؟',['سنگ','گورچیلە','دڵ','جگەر'],2,5],
+    ['ڕووەکەکان بە چ پرۆسەیەک خۆراکی خۆیان دروست دەکەن؟',['هەناسەدان','ڕۆشنەپێکهاتن','هەرسکردن','گەشەکردن'],1,10],
+    ['خێراترین ئاژەڵی سەر وشکانی کامەیە؟',['شێر','ئەسپ','پڵنگی چیتا','ئاسک'],2,5],
+    ['کۆی گۆشەکانی سێگۆشە چەند پلەیە؟',['٩٠ پلە','١٨٠ پلە','٢٧٠ پلە','٣٦٠ پلە'],1,10]
+  ],
+  math_fast: [
+    ['ما ناتج ٩ × ٧؟',['٥٦','٦٣','٦٤','٧٢'],1,5],
+    ['ما ناتج ١٤٤ ÷ ١٢؟',['١٠','١١','١٢','١٤'],2,5],
+    ['ما قيمة ٢⁵ (٢ أس ٥)؟',['١٠','١٦','٣٢','٦٤'],2,10],
+    ['ما مساحة مستطيل طوله ٨ سم وعرضه ٥ سم؟',['٢٦ سم²','٤٠ سم²','١٣ سم²','٣٥ سم²'],1,5],
+    ['أي الأعداد التالية عدد أولي؟',['٢١','٢٥','٢٩','٣٣'],2,10],
+    ['ما ناتج ١٥٪ من ٢٠٠؟',['٢٠','٢٥','٣٠','٣٥'],2,10],
+    ['إذا كان ٣س = ٢٧، فما قيمة س؟',['٦','٨','٩','١٢'],2,5],
+    ['ما محيط مربع طول ضلعه ٩ سم؟',['١٨ سم','٢٧ سم','٣٦ سم','٨١ سم'],2,5]
+  ],
+  en_school: [
+    ['Which sentence is grammatically correct?',['She go to school.','She goes to school.','She going to school.','She gone to school.'],1,5],
+    ['What is the past tense of "buy"?',['buyed','bought','buys','buying'],1,5],
+    ['What is the plural of "mouse"?',['mouses','mices','mice','mouse'],2,5],
+    ['Choose the opposite of "ancient":',['old','modern','heavy','quiet'],1,5],
+    ['We ___ playing football right now.',['is','am','are','be'],2,5],
+    ['Which word is a noun?',['quickly','happy','teacher','run'],2,5],
+    ['What is the comparative form of "good"?',['gooder','more good','better','best'],2,10],
+    ['"Library" is a place where you can:',['buy bread','read books','play tennis','swim'],1,5]
+  ]
+};
+
+document.querySelectorAll('#ready_banks [data-bank]').forEach(btn => {
+  btn.onclick = () => {
+    const key = btn.getAttribute('data-bank');
+    const items = READY_BANKS[key];
+    if (!items) return;
+    const Z = M();
+    const domId = S.mode === 'quiz' ? edD() : undefined;
+    let added = 0;
+    items.forEach(([qText, optsArr, corrIdx, pts]) => {
+      if (S.mode === 'quiz' && isMC(domId)) {
+        Z.qs.push({ id: uid(), q: qText, o: [...optsArr], c: corrIdx, a: optsArr[corrIdx], p: pts, t: 0, g: '', d: domId });
+      } else {
+        Z.qs.push({ id: uid(), q: qText, a: optsArr[corrIdx], p: pts, t: 0, g: '', d: domId });
+      }
+      added++;
+    });
+    save();
+    rQ();
+    toast('تم تحميل بنك الأسئلة الجاهز بنجاح ✓');
+  };
+});
+
 ui();initLang();
 </script>
 </body>

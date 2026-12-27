@@ -293,325 +293,251 @@
         </button>
       </div>
 
-      <!-- ==================== 0. HOME DASHBOARD PANEL ==================== -->
+      <!-- ==================== 0. HOME DASHBOARD PANEL (REDESIGNED V10) ==================== -->
       <section id="panel-home" class="tab-panel active">
-        <div class="space-y-4 pb-2">
+        <div class="max-w-7xl w-full mx-auto space-y-4 pb-3">
 
-          <!-- PART 1: TEACHER PROFILE & QUICK ACTIONS BANNER -->
-          <div class="calm-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <!-- PART 1: COMPACT ACTIVE LESSON HERO & TEACHER BAR -->
+          <div class="calm-card rounded-3xl p-4 sm:p-6 bg-gradient-to-l from-[#EEF0FF]/75 via-white to-[#F4F7FF] relative overflow-hidden">
+            <!-- Top Slim Identity Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-4 border-b border-[#E4E8FA]/80">
+              <div class="flex items-center gap-3 min-w-0">
                 <div id="home-profile-avatar" data-no-i18n="1"
-                  class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center text-3xl sm:text-4xl shadow-lg shadow-calm-teal/25 shrink-0 select-none">
+                  class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center text-2xl shadow-md shadow-calm-teal/20 shrink-0 select-none">
                   👨‍🏫
                 </div>
-                <div class="min-w-0 space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-calm-tealSoft text-calm-tealDark text-[11px] font-black">پڕۆفایلی مامۆستا</span>
-                    <span id="home-today-date" dir="ltr" data-no-i18n="1" class="text-[11px] font-extrabold text-calm-muted"></span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 id="home-profile-name" data-no-i18n="1" class="text-base sm:text-lg font-black text-calm-ink truncate leading-tight">مامۆستا</h2>
+                    <span id="home-today-date" dir="ltr" data-no-i18n="1" class="px-2 py-0.5 rounded-lg bg-white border border-[#E4E8FA] text-[11px] font-extrabold text-calm-muted"></span>
                   </div>
-                  <h2 id="home-profile-name" data-no-i18n="1" class="text-xl sm:text-2xl font-black text-calm-ink truncate">مامۆستا</h2>
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-calm-muted">
-                    <span id="home-profile-school-wrap" class="inline-flex items-center gap-1">
-                      <span class="text-calm-teal">🏫</span>
-                      <span id="home-profile-school" data-no-i18n="1">قوتابخانەکەت زیاد بکە</span>
-                    </span>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-calm-muted mt-0.5">
+                    <span id="home-profile-school" data-no-i18n="1" class="truncate">قوتابخانەکەت زیاد بکە</span>
                     <span class="opacity-40">•</span>
-                    <span id="home-profile-subject-wrap" class="inline-flex items-center gap-1">
-                      <span class="text-calm-sienna">📘</span>
-                      <span id="home-profile-subject" data-no-i18n="1">وانە / پسپۆڕی</span>
-                    </span>
+                    <span id="home-profile-subject" data-no-i18n="1" class="truncate">وانە / پسپۆڕی</span>
                   </div>
-                  <p id="home-profile-note" data-no-i18n="1" class="hidden text-xs font-semibold text-slate-600 pt-0.5 truncate"></p>
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="playUiClick('action'); openProfileModal();"
-                  class="smart-btn px-3.5 py-2.5 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-black text-xs sm:text-sm flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  class="smart-btn px-3 py-1.5 rounded-xl bg-white hover:bg-calm-tealSoft text-calm-tealDark border border-[#E4E8FA] font-extrabold text-xs flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   <span>دەستکاریکردنی پڕۆفایل</span>
                 </button>
-                <button type="button" onclick="playUiClick('action'); openReportModal('active');"
-                  class="smart-btn px-4 py-2.5 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md shadow-calm-teal/20 flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  <span>ڕاپۆرتی تەواو و چاپکردن</span>
-                </button>
                 <button type="button" onclick="playUiClick('action'); openAuthModal();"
-                  class="smart-btn px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
-                  هەژمار و بەشداریکردن
+                  class="smart-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-[#E4E8FA] font-extrabold text-xs">
+                  هەژمار
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Active Lesson Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <!-- Active Class Title & 2 Primary CTA Buttons -->
+              <div class="lg:col-span-5 space-y-3">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-black text-calm-teal mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>دەستپێکردنی وانە</span>
+                  </div>
+                  <div id="home-active-class-chip" data-no-i18n="1" class="text-2xl sm:text-3xl font-black text-calm-ink leading-tight truncate"></div>
+                  <p id="home-profile-note" data-no-i18n="1" class="hidden text-xs font-semibold text-calm-muted mt-1 truncate"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2">
+                  <button type="button" onclick="playUiClick('tab'); switchTab('wheel');"
+                    class="smart-btn flex-1 px-4 py-3 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm shadow-md shadow-calm-teal/25 flex items-center justify-center gap-2">
+                    <span>⚡</span>
+                    <span>دەستپێکردنی وانە (چەرخ)</span>
+                  </button>
+                  <button type="button" onclick="playUiClick('action'); openReportModal('active');"
+                    class="smart-btn flex-1 px-4 py-3 rounded-2xl bg-white hover:bg-calm-tealSoft/60 text-calm-ink border border-[#DCE1F8] font-black text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-calm-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>ڕاپۆرت و چاپکردن</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Clean KPI Cards inside Hero -->
+              <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="rounded-2xl bg-white border border-[#E4E8FA] p-3.5 text-center flex flex-col items-center justify-center gap-1 shadow-2xs">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </div>
+                  <div id="home-kpi-students" class="text-2xl font-black text-calm-ink tabular-nums leading-none mt-1">0</div>
+                  <div class="text-[11px] font-bold text-calm-muted">قوتابی</div>
+                  <div class="text-[10px] font-bold text-calm-teal"><span id="home-kpi-classes">1</span> پۆل</div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[#E4E8FA] p-3.5 text-center flex flex-col items-center justify-center gap-1 shadow-2xs">
+                  <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                  </div>
+                  <div id="home-kpi-points" class="text-2xl font-black text-amber-600 tabular-nums leading-none mt-1">0</div>
+                  <div class="text-[11px] font-bold text-calm-muted">کۆی خاڵەکان</div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[#E4E8FA] p-3.5 text-center flex flex-col items-center justify-center gap-1 shadow-2xs">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div id="home-kpi-parts" class="text-2xl font-black text-emerald-600 tabular-nums leading-none mt-1">0</div>
+                  <div class="text-[11px] font-bold text-calm-muted">بەشداری</div>
+                </div>
+
+                <button type="button" onclick="playUiClick('tab'); autoPickTopStudentForCert(false); switchTab('star');"
+                  class="smart-btn rounded-2xl bg-white hover:bg-amber-50/40 border border-[#E4E8FA] hover:border-amber-300 p-3.5 text-center flex flex-col items-center justify-center gap-1 shadow-2xs transition">
+                  <div class="w-9 h-9 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                  </div>
+                  <div class="text-[11px] font-bold text-calm-muted mt-0.5">ئەستێرەی وانە</div>
+                  <div id="home-card-star-meta" data-no-i18n="1" class="text-xs sm:text-sm font-black text-calm-ink truncate max-w-full">—</div>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- GLOBAL KPI STATS STRIP -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-calm-muted">کۆی پۆلەکان</div>
-                <div id="home-kpi-classes" class="text-2xl sm:text-3xl font-black text-calm-ink mt-0.5 tabular-nums">0</div>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-              </div>
+          <!-- PART 2: QUICK LAUNCH TOOLS STRIP (6 MAIN TOUCH CARDS + COLLAPSIBLE MORE) -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-black text-calm-ink flex items-center gap-1.5">
+                <span>⚡</span>
+                <span>دەستگەیشتنی خێرا (ئامرازەکان)</span>
+              </h3>
+              <button type="button" id="home-more-tools-btn" onclick="playUiClick('action'); toggleHomeMoreTools();"
+                class="smart-btn px-3 py-1.5 rounded-xl bg-white hover:bg-calm-tealSoft text-calm-tealDark border border-[#E4E8FA] font-extrabold text-xs flex items-center gap-1.5">
+                <span id="home-more-tools-label">ئامرازەکانی تر</span>
+                <svg id="home-more-tools-chev" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
             </div>
 
-            <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-calm-muted">کۆی قوتابییان</div>
-                <div id="home-kpi-students" class="text-2xl sm:text-3xl font-black text-calm-teal mt-0.5 tabular-nums">0</div>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </div>
-            </div>
-
-            <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-calm-muted">کۆی خاڵەکان</div>
-                <div id="home-kpi-points" class="text-2xl sm:text-3xl font-black text-amber-600 mt-0.5 tabular-nums">0</div>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-              </div>
-            </div>
-
-            <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-calm-muted">کۆی بەشدارییەکان</div>
-                <div id="home-kpi-parts" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-0.5 tabular-nums">0</div>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- QUICK ACCESS: LAST 3 USED TOOLS -->
-          <div id="home-recent-wrap" class="hidden calm-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h3 class="text-sm sm:text-base font-black text-calm-ink">⚡ دەستگەیشتنی خێرا (دوایین ئامرازەکان)</h3>
-              <span class="text-[11px] font-bold text-calm-muted">بەپێی دوایین بەکارهێنانت</span>
-            </div>
-            <div id="home-recent-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-          </div>
-
-          <!-- PART 2: ORGANIZED SECTIONS GRID (IN-CLASS vs TEACHER TOOLS) -->
-          <div class="calm-card rounded-3xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3.5 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl">
-                <button type="button" id="home-cat-inclass" onclick="playUiClick('action'); setHomeSectionFilter('inclass');"
-                  class="smart-btn px-3.5 py-1.5 rounded-xl bg-white text-calm-tealDark shadow-xs font-black text-xs sm:text-sm">
-                  لە ناو وانەدا
-                </button>
-                <button type="button" id="home-cat-toolkit" onclick="playUiClick('action'); setHomeSectionFilter('toolkit');"
-                  class="smart-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-calm-ink font-extrabold text-xs sm:text-sm">
-                  ئامرازەکانی مامۆستا و ڕێزلێنان
-                </button>
-              </div>
-              <span id="home-active-class-chip" data-no-i18n="1" class="px-3 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs"></span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <!-- Card 1: Roster -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('roster');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            <!-- 6 Main Quick Launch Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <!-- 1. Spin Wheel -->
+              <button type="button" onclick="playUiClick('tab'); switchTab('wheel');"
+                class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">لیستی قوتابییان</span>
-                    <span id="home-card-roster-badge" class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-[11px] font-black shrink-0">0 قوتابی</span>
-                  </div>
-                  <div id="home-card-roster-meta" class="text-xs font-semibold text-calm-muted mt-1 truncate">بەڕێوەبردنی ناوەکان و پۆلەکان</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">چەرخی هەڵبژاردن</div>
+                <span id="home-card-wheel-badge" dir="ltr" class="px-2 py-0.5 rounded-lg bg-amber-100/90 text-amber-900 text-[10px] font-black">0 / 0</span>
               </button>
 
-              <!-- Card 2: Spin Wheel -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('wheel');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
+              <!-- 2. Student Points -->
+              <button type="button" onclick="playUiClick('tab'); switchTab('points');"
+                class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">چەرخی هەڵبژاردن</span>
-                    <span id="home-card-wheel-badge" dir="ltr" class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">0 / 0</span>
-                  </div>
-                  <div id="home-card-wheel-meta" class="text-xs font-semibold text-calm-muted mt-1 truncate">ماوە لەم گەڕەدا</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">خاڵی قوتابییان</div>
+                <span id="home-card-points-badge" class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-black">0 خاڵ</span>
               </button>
 
-              <!-- Card 3: Student Points -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('points');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">خاڵی قوتابییان</span>
-                    <span id="home-card-points-badge" class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black shrink-0">0 خاڵ</span>
-                  </div>
-                  <div id="home-card-points-meta" class="text-xs font-semibold text-calm-muted mt-1 truncate">پێشەنگی ئێستا</div>
-                </div>
-              </button>
-
-              <!-- Card 4: Groups -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('groups');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">گرووپەکان</span>
-                    <span id="home-card-groups-badge" class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-black shrink-0">ئامادە</span>
-                  </div>
-                  <div id="home-card-groups-meta" class="text-xs font-semibold text-calm-muted mt-1 truncate">دابەشکردنی هەڕەمەکیی پۆل</div>
-                </div>
-              </button>
-
-              <!-- Card 5: Timer -->
+              <!-- 3. Activity Timer -->
               <button type="button" onclick="playUiClick('tab'); switchTab('timer');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
+                <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">کاتژمێری چالاکی</span>
-                    <span id="home-card-timer-badge" dir="ltr" class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-black shrink-0 tabular-nums">05:00</span>
-                  </div>
-                  <div id="home-card-timer-meta" class="text-xs font-semibold text-calm-muted mt-1 truncate">ئامادەیە بۆ دەستپێکردن</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">کاتژمێری چالاکی</div>
+                <span id="home-card-timer-badge" dir="ltr" class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-[10px] font-black tabular-nums">05:00</span>
               </button>
 
-              <!-- Card 6: Noise Meter -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('noise');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              <!-- 4. Competition Arena -->
+              <button type="button" onclick="playUiClick('tab'); switchTab('arena');"
+                class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a4 4 0 01-4 4M7 7H5a2 2 0 00-2 2v1a4 4 0 004 4"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">پێوەری دەنگەدەنگ</span>
-                    <span id="home-card-noise-badge" class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-black shrink-0">ئامادە</span>
-                  </div>
-                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">چاودێریی بەرزیی دەنگی پۆل</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">مەیدانی پێشبڕکێ</div>
+                <span class="px-2 py-0.5 rounded-lg bg-orange-100 text-calm-sienna text-[10px] font-black">٣ شێواز</span>
               </button>
 
-              <!-- Card 7: Competition Arena -->
-              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('arena');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a4 4 0 01-4 4M7 7H5a2 2 0 00-2 2v1a4 4 0 004 4"/></svg>
+              <!-- 5. Star of the Lesson -->
+              <button type="button" onclick="playUiClick('tab'); switchTab('star');"
+                class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
+                <div class="w-12 h-12 rounded-2xl bg-calm-beige text-calm-sienna border border-calm-gold/30 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">مەیدانی پێشبڕکێ</span>
-                    <span class="px-2 py-0.5 rounded-lg bg-orange-100 text-calm-sienna text-[11px] font-black shrink-0">٣ شێواز</span>
-                  </div>
-                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">چەرخ • ژمارەکان • Gameshow</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">ئەستێرەی وانە</div>
+                <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[10px] font-black">بڕوانامە</span>
               </button>
 
-              <!-- Card 8: Star Certificate -->
-              <button type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('star');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-calm-beige text-calm-sienna border border-calm-gold/30 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <!-- 6. Teacher's Toolkit Hub -->
+              <button type="button" onclick="playUiClick('tab'); switchTab('teacher-tools');"
+                class="smart-btn calm-card rounded-2xl p-4 border-calm-teal/30 bg-calm-tealSoft/30 hover:bg-white hover:border-calm-teal hover:shadow-md flex flex-col items-center text-center gap-2 relative transition">
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-calm-teal text-white text-[9px] font-black">نوێ</span>
+                <div class="w-12 h-12 rounded-2xl bg-calm-teal text-white flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">ئەستێرەی وانە</span>
-                    <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بڕوانامە</span>
-                  </div>
-                  <div id="home-card-star-meta" data-no-i18n="1" class="text-xs font-semibold text-calm-muted mt-1 truncate">—</div>
-                </div>
+                <div class="font-black text-xs sm:text-sm text-calm-ink leading-tight">جانتای مامۆستا</div>
+                <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-[10px] font-black">ئامرازەکان</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Secondary Tools Row (Hidden by default for zero clutter) -->
+            <div id="home-more-tools-row" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
+              <button type="button" onclick="playUiClick('tab'); switchTab('roster');"
+                class="smart-btn rounded-2xl bg-white border border-[#E4E8FA] hover:border-calm-teal/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-black text-calm-ink">
+                <span class="truncate">📋 لیستی قوتابییان</span>
+                <span id="home-card-roster-badge" class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-[10px] shrink-0">0</span>
               </button>
 
-              <!-- Card 9: Daily Posts (Kurdish only) -->
-              <button id="home-card-posts" type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('posts');"
-                class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">پۆستە ڕۆژانەکان</span>
-                  </div>
-                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">ئاگاداری و بابەتە ڕاستەوخۆکان</div>
-                </div>
+              <button type="button" onclick="playUiClick('tab'); switchTab('groups');"
+                class="smart-btn rounded-2xl bg-white border border-[#E4E8FA] hover:border-calm-teal/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-black text-calm-ink">
+                <span class="truncate">👥 گرووپەکان</span>
+                <span id="home-card-groups-badge" class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[10px] shrink-0">ئامادە</span>
               </button>
 
-              <!-- Card 10: Feedback -->
-              <button id="home-card-feedback" type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('feedback');"
-                class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">فیدباک</span>
-                    <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-teal text-[11px] font-black shrink-0">پێشنیار</span>
-                  </div>
-                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">ناردنی پێشنیار یان ڕاپۆرتکردنی ناڕێکی</div>
-                </div>
+              <button type="button" onclick="playUiClick('tab'); switchTab('noise');"
+                class="smart-btn rounded-2xl bg-white border border-[#E4E8FA] hover:border-calm-teal/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-black text-calm-ink">
+                <span class="truncate">🎙️ پێوەری دەنگەدەنگ</span>
+                <span id="home-card-noise-badge" class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[10px] shrink-0">ئامادە</span>
               </button>
-              <!-- Card 11: Teacher Tools Hub -->
-              <button type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('teacher-tools');"
-                class="hidden smart-btn text-start rounded-2xl border border-calm-teal/30 bg-calm-tealSoft/40 hover:bg-white hover:border-calm-teal hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-calm-teal text-white flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-black text-sm sm:text-base text-calm-ink">ئامرازەکانی مامۆستا</span>
-                    <span class="px-2 py-0.5 rounded-lg bg-calm-teal text-white text-[11px] font-black shrink-0">نوێ</span>
-                  </div>
-                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">پلانی وانە • لاپەڕەی کار • ئامادەبوون</div>
-                </div>
+
+              <button id="home-card-posts" type="button" onclick="playUiClick('tab'); switchTab('posts');"
+                class="smart-btn rounded-2xl bg-white border border-[#E4E8FA] hover:border-calm-teal/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-black text-calm-ink">
+                <span class="truncate">📰 پۆستە ڕۆژانەکان</span>
+                <span id="home-card-posts-badge" class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-[10px] shrink-0">0</span>
+              </button>
+
+              <button id="home-card-feedback" type="button" onclick="playUiClick('tab'); switchTab('feedback');"
+                class="smart-btn rounded-2xl bg-white border border-[#E4E8FA] hover:border-calm-teal/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-black text-calm-ink">
+                <span class="truncate">💬 فیدباک</span>
+                <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-teal text-[10px] shrink-0">پێشنیار</span>
               </button>
             </div>
           </div>
 
-          <!-- PART 3: CLASS REPORTS & COMPARISON -->
+          <!-- PART 3: CLEAN TWO-COLUMN BOTTOM (TOP 3 PODIUM + CLASS COMPARISON) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <!-- Active Class Top 3 Podium -->
             <div class="lg:col-span-5 calm-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                   <div>
                     <h3 class="text-base sm:text-lg font-black text-calm-ink">سێ پێشەنگەکەی پۆلی چالاک</h3>
                     <p id="home-podium-class-name" data-no-i18n="1" class="text-xs text-calm-teal font-extrabold mt-0.5"></p>
                   </div>
-                  <button type="button" onclick="playUiClick('action'); autoPickTopStudentForCert(); switchTab('star');"
-                    class="smart-btn px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-xs shrink-0">
-                    ★ بڕوانامە بۆ یەکەم
-                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="playUiClick('action'); autoPickTopStudentForCert(); switchTab('star');"
+                      class="smart-btn px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-xs">
+                      ★ بڕوانامە
+                    </button>
+                    <button type="button" onclick="playUiClick('success'); exportClassReportCsv('active');"
+                      class="smart-btn px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-black text-xs">
+                      ⬇ Excel
+                    </button>
+                  </div>
                 </div>
                 <div id="home-top3-list" class="space-y-2.5"></div>
-              </div>
-
-              <div class="pt-3.5 mt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <button type="button" onclick="playUiClick('action'); openReportModal('active');"
-                  class="smart-btn flex-1 px-3.5 py-2.5 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-black text-xs sm:text-sm">
-                  بینینی ڕاپۆرتی تەواو
-                </button>
-                <button type="button" onclick="playUiClick('success'); exportClassReportCsv('active');"
-                  class="smart-btn px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-black text-xs sm:text-sm">
-                  ⬇ Excel (CSV)
-                </button>
               </div>
             </div>
 
             <!-- All Classes Comparison -->
             <div class="lg:col-span-7 calm-card rounded-3xl p-4 sm:p-5 flex flex-col">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                 <div>
                   <h3 class="text-base sm:text-lg font-black text-calm-ink">ڕاپۆرت و بەراوردی هەموو پۆلەکان</h3>
                   <p class="text-xs text-calm-muted font-semibold mt-0.5">کلیک لە هەر پۆلێک بکە بۆ گۆڕینی پۆلی چالاک</p>

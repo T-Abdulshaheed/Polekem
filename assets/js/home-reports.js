@@ -72,6 +72,17 @@ function renderHomeRecentTools() {
   `).join('');
 }
 
+
+function toggleHomeMoreTools() {
+  const row = document.getElementById('home-more-tools-row');
+  const chev = document.getElementById('home-more-tools-chev');
+  if (!row) return;
+  const isHidden = row.classList.contains('hidden');
+  row.classList.toggle('hidden', !isHidden);
+  row.classList.toggle('grid', isHidden);
+  if (chev) chev.classList.toggle('rotate-180', isHidden);
+}
+
 function renderHomeDashboard() {
   renderHomeRecentTools();
   setHomeSectionFilter(currentHomeSectionFilter);
@@ -206,11 +217,11 @@ function renderHomeDashboard() {
   // 5. All Classes Comparison
   const compEl = document.getElementById('home-classes-comparison');
   if (compEl) {
-    const stats = appState.classes.map(c => {
+    const stats = appState.classes.map((c, idx) => {
       const stus = c.students || [];
       const pts = stus.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
       const avg = stus.length > 0 ? (pts / stus.length).toFixed(1) : '0.0';
-      return { cls: c, count: stus.length, pts, avg };
+      return { cls: c, idx, count: stus.length, pts, avg };
     });
     const maxClassPts = Math.max(1, ...stats.map(x => x.pts));
 
@@ -236,7 +247,7 @@ function renderHomeDashboard() {
           </div>
           <div class="flex items-center gap-3">
             <div class="flex-1 h-2 rounded-full bg-slate-200/85 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-l from-calm-teal to-emerald-500 transition-all duration-300" style="width: ${item.pts > 0 ? Math.max(6, pct) : 0}%;"></div>
+              <div class="h-full rounded-full transition-all duration-300 ${['bg-gradient-to-l from-emerald-500 to-teal-500', 'bg-gradient-to-l from-calm-teal to-indigo-500', 'bg-gradient-to-l from-purple-500 to-calm-teal', 'bg-gradient-to-l from-amber-500 to-orange-500'][item.idx % 4]}" style="width: ${item.pts > 0 ? Math.max(6, pct) : 0}%;"></div>
             </div>
             <span class="text-[11px] font-bold text-calm-muted shrink-0">تێکڕا: ${item.avg} خاڵ</span>
           </div>

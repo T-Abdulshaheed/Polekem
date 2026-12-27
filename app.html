@@ -28,6 +28,7 @@
   <script src="./assets/js/tailwind-config.js"></script>
 
   <link rel="stylesheet" href="./assets/css/app.css" />
+  <link rel="stylesheet" href="./assets/css/redesign.css" />
 </head>
 
 <body>
@@ -347,7 +348,7 @@
 
                 <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2">
                   <button type="button" onclick="playUiClick('tab'); switchTab('wheel');"
-                    class="smart-btn flex-1 px-4 py-3 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm shadow-md shadow-calm-teal/25 flex items-center justify-center gap-2">
+                    class="pk-cta smart-btn flex-1 px-4 py-3 rounded-2xl hover:opacity-95 font-black text-sm shadow-md shadow-calm-teal/25 flex items-center justify-center gap-2">
                     <span>⚡</span>
                     <span>دەستپێکردنی وانە (چەرخ)</span>
                   </button>
@@ -413,7 +414,7 @@
             </div>
 
             <!-- 6 Main Quick Launch Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="pk-tiles grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               <!-- 1. Spin Wheel -->
               <button type="button" onclick="playUiClick('tab'); switchTab('wheel');"
                 class="smart-btn calm-card rounded-2xl p-4 hover:border-calm-teal/60 hover:shadow-md flex flex-col items-center text-center gap-2 transition">
@@ -1285,7 +1286,7 @@
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-base sm:text-lg font-black text-calm-ink">پلانی وانە (ڕۆژانە، هەفتانە، ساڵانە)</h3>
-                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بەم زووانە</span>
+                  <button type="button" onclick="openDailyPlan()" class="pk-open px-4 py-2 rounded-xl bg-calm-teal text-white font-black text-sm">کردنەوە</button>
                 </div>
                 <p class="text-xs sm:text-sm font-semibold text-calm-muted leading-relaxed">دیزاینکردنی خێرای پلانی ڕۆژانە، هەفتانە و ساڵانە بە قاڵبی ئامادە بۆ چاپی A4.</p>
               </div>
@@ -1862,5 +1863,7 @@
 
   <!-- ==================== 14. FIREBASE DAILY POSTS & SECTIONS LIVE FEED ==================== -->
   <script type="module" src="./assets/js/firebase-sync.js"></script>
+  <script src="./assets/js/redesign.js"></script>
+  <script src="./assets/js/lesson-plan.js"></script>
 </body>
 </html>

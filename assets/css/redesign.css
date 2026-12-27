@@ -1,0 +1,43 @@
+/* Polekem redesign, step 1: navigation rail + home */
+body{background:#EAF0FF}
+#pk-rail{position:fixed;z-index:30;display:flex;gap:4px;background:#fff;box-shadow:0 8px 28px rgba(50,60,140,.12);inset-inline:0;bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#pk-rail button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;font-weight:800;font-size:11px;color:#202438}
+#pk-rail button[aria-current=page]{background:#FFD84D}
+#pk-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body{box-sizing:border-box;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+@media (min-width:1024px){
+  body{padding-bottom:0;padding-inline-start:112px}
+  #pk-rail{flex-direction:column;justify-content:center;top:12px;bottom:12px;inset-inline:12px auto;width:88px;border-radius:28px;padding:10px}
+  #pk-rail button{flex:0 0 auto;padding:14px 2px;font-size:12px}
+}
+#panel-home .calm-card{border-radius:24px;border-color:transparent;box-shadow:0 8px 24px rgba(50,60,140,.08)}
+#panel-home .pk-cta{background:#FFD84D;color:#202438;min-height:52px;font-size:1rem}
+#panel-home .pk-tiles>button{min-height:128px;justify-content:center}
+#panel-home .pk-tiles>button:nth-of-type(1){background:#EEEFFD}
+#panel-home .pk-tiles>button:nth-of-type(2){background:#FFF4CC}
+#panel-home .pk-tiles>button:nth-of-type(3){background:#DDF3FF}
+#panel-home .pk-tiles>button:nth-of-type(4){background:#FFE3EA}
+#panel-home .pk-tiles>button:nth-of-type(5){background:#E2F7EF}
+#panel-home .pk-tiles>button:nth-of-type(6){background:#F1E8FF}
+
+/* Daily lesson plan */
+#pk-plan{background:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(50,60,140,.08)}
+#pk-plan.hidden,#pk-print{display:none}
+#pk-plan h3{font-weight:900;font-size:1.25rem;margin-bottom:12px}
+#pk-plan .grid-plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#pk-plan .wide{grid-column:1/-1}
+#pk-plan label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.85rem}
+#pk-plan input,#pk-plan textarea,#pk-plan select{background:#F4F7FF;border:1px solid #E4E8FA;border-radius:12px;padding:10px 12px;font-weight:500}
+#pk-plan .step{display:grid;grid-template-columns:1fr 90px;gap:10px}
+#pk-plan .step .wide{grid-column:auto}
+#pk-plan p{margin:12px 0}
+#pk-plan .actions{display:flex;flex-wrap:wrap;gap:8px}
+#pk-plan button{background:#5D63E8;color:#fff;border-radius:12px;padding:10px 18px;font-weight:800}
+@media print{
+  body.pk-printing{background:#fff;padding:0;height:auto;overflow:visible;display:block}
+  body.pk-printing>*:not(#pk-print){display:none!important}
+  body.pk-printing #pk-print{display:block;color:#000}
+  #pk-print h1{font-size:18pt;font-weight:900;text-align:center}
+  #pk-print h4{font-weight:900;margin-top:8pt;border-bottom:1px solid #999}
+  #pk-print p{white-space:pre-wrap;min-height:14pt}
+}

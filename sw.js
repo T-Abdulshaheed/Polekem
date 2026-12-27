@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polakam-pwa-v7';
+const CACHE_NAME = 'polakam-pwa-v9';
 const CORE_ASSETS = [
   './',
   './app.html',
@@ -16,7 +16,10 @@ const CORE_ASSETS = [
   './assets/js/classroom-tools.js',
   './assets/js/lesson-activities.js',
   './assets/js/star-certificate.js',
-  './assets/js/pwa-init.js'
+  './assets/js/pwa-init.js',
+  './assets/css/redesign.css',
+  './assets/js/redesign.js',
+  './assets/js/lesson-plan.js'
 ];
 
 self.addEventListener('install', (event) => {

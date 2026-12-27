@@ -1,11 +1,19 @@
 /* =========================================================================
-   4. TAB NAVIGATION & HEADER SYNC
+   4. TAB NAVIGATION, FIXED SIDEBAR, BREADCRUMB & HEADER SYNC
 ========================================================================= */
 const TAB_TITLES = {
-  home: 'پەڕەی سەرەکی',
-  roster: 'لیستی قوتابییان',
+  home: 'داشبۆرد',
+  classes: 'پۆلەکانم',
+  roster: 'قوتابییان',
+  attendance: 'ئامادەبوون',
+  homework: 'ئەرکی ماڵەوە',
+  grades: 'نمرە و تاقیکردنەوەکان',
+  points: 'پاداشت و هاندان',
+  activities: 'چالاکییەکانی پۆل',
+  reports: 'ڕاپۆرت و شیکاری',
+  settings: 'ڕێکخستنەکان',
+  // Legacy / Sub-tool direct routes (100% preserved)
   wheel: 'چەرخی هەڵبژاردن',
-  points: 'خاڵی قوتابییان',
   noise: 'پێوەری دەنگەدەنگ',
   groups: 'گرووپەکان',
   timer: 'کاتژمێری چالاکی',
@@ -17,6 +25,19 @@ const TAB_TITLES = {
   'teacher-tools': 'ئامرازەکانی مامۆستا'
 };
 
+// Maps sub-tools back to their parent sidebar item for crisp active highlight & breadcrumb
+const TAB_SIDEBAR_PARENT = {
+  wheel: 'activities',
+  timer: 'activities',
+  groups: 'activities',
+  noise: 'activities',
+  arena: 'activities',
+  'teacher-tools': 'activities',
+  star: 'points',
+  posts: 'settings',
+  feedback: 'settings',
+  activate: 'settings'
+};
 
 function toggleNavGroup(groupKey) {
   const grp = document.getElementById('nav-group-' + groupKey);
@@ -50,7 +71,7 @@ function closeNavDrawer() {
   }, 240);
 }
 
-const FREE_ALLOWED_TABS = new Set(['roster', 'points', 'groups', 'activate']);
+const FREE_ALLOWED_TABS = new Set(['home', 'classes', 'roster', 'points', 'groups', 'settings', 'activate']);
 
 window.__isProAccount = true; // Updated dynamically by firebase-sync.js
 
@@ -61,14 +82,12 @@ function applyFreemiumNavUI(isPro) {
   if (banner) banner.classList.toggle('hidden', Boolean(isPro));
   if (navActWrap) navActWrap.classList.toggle('hidden', Boolean(isPro));
 
-  // Add subtle lock style on locked nav drawer items
   document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
-    const t = btn.dataset.tab;
-    const locked = !isPro && !FREE_ALLOWED_TABS.has(t);
-    btn.classList.toggle('opacity-55', locked);
+    const tKey = btn.dataset.tab;
+    const locked = !isPro && !FREE_ALLOWED_TABS.has(tKey);
+    btn.classList.toggle('opacity-60', locked);
   });
 
-  // Restrict group count dropdown options > 2 when on Free Tier
   const grpSel = document.getElementById('group-count-select');
   if (grpSel) {
     Array.from(grpSel.options).forEach(opt => {
@@ -80,7 +99,6 @@ function applyFreemiumNavUI(isPro) {
     }
   }
 
-  // If currently on a locked tab while not Pro, move to roster
   if (!isPro && typeof appState !== 'undefined' && !FREE_ALLOWED_TABS.has(appState.activeTab)) {
     switchTab('roster');
   }
@@ -94,8 +112,9 @@ function switchTab(tabName) {
     showToast('ئەم بەشە تەنها بۆ هەژماری چالاککراوە — تکایە هەژمارەکەت چالاک بکە');
     tabName = 'activate';
   }
+
   appState.activeTab = tabName;
-  if (!['home', 'activate'].includes(tabName)) {
+  if (!['home', 'activate', 'settings'].includes(tabName)) {
     const rec = Array.isArray(appState.recentTabs) ? appState.recentTabs : [];
     appState.recentTabs = [tabName, ...rec.filter(x => x !== tabName)].slice(0, 3);
   }
@@ -106,28 +125,70 @@ function switchTab(tabName) {
     headerTitle.textContent = TAB_TITLES[tabName];
   }
 
+  // Breadcrumb display for sub-pages
+  const bcWrap = document.getElementById('header-breadcrumb-wrap');
+  const bcParent = document.getElementById('header-breadcrumb-parent');
+  const parentKey = TAB_SIDEBAR_PARENT[tabName] || null;
+  if (bcWrap && bcParent) {
+    if (parentKey && TAB_TITLES[parentKey]) {
+      bcParent.textContent = TAB_TITLES[parentKey];
+      bcParent.onclick = () => { playUiClick('tab'); switchTab(parentKey); };
+      bcWrap.classList.remove('hidden');
+      bcWrap.classList.add('flex');
+    } else {
+      bcWrap.classList.add('hidden');
+      bcWrap.classList.remove('flex');
+    }
+  }
+
+  // Highlight active sidebar item (or its parent section)
+  const sidebarKey = parentKey || tabName;
   document.querySelectorAll('.nav-tab').forEach(btn => {
-    const active = btn.dataset.tab === tabName;
+    const active = btn.dataset.tab === tabName || btn.dataset.tab === sidebarKey;
     btn.classList.toggle('nav-tab-active', active);
   });
 
-  const directMobileTabs = new Set(['home', 'wheel', 'points', 'timer']);
+  // Mobile Bottom Nav active highlight
+  const directMobileTabs = new Set(['home', 'roster', 'attendance', 'points']);
   document.querySelectorAll('.mobile-nav-item').forEach(btn => {
     const mTab = btn.dataset.mobileTab;
-    const isActive = directMobileTabs.has(tabName) ? mTab === tabName : mTab === 'more';
+    const isActive = directMobileTabs.has(tabName)
+      ? mTab === tabName
+      : (directMobileTabs.has(sidebarKey) ? mTab === sidebarKey : mTab === 'more');
     btn.classList.toggle('mobile-nav-active', isActive);
   });
 
+  // Panel visibility (Attendance reuses panel-teacher-tools in attendance view seamlessly!)
+  const targetPanelId = tabName === 'attendance' ? 'panel-teacher-tools' : ('panel-' + tabName);
   document.querySelectorAll('.tab-panel').forEach(panel => {
-    panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+    panel.classList.toggle('active', panel.id === targetPanelId);
   });
 
+  // Trigger panel-specific renders
   if (tabName === 'home') {
     renderHomeDashboard();
-  } else if (tabName === 'wheel') {
-    requestAnimationFrame(() => resizeAndDrawWheel());
+  } else if (tabName === 'classes') {
+    if (typeof renderClassesPage === 'function') renderClassesPage();
+  } else if (tabName === 'roster') {
+    renderRosterPanel();
+    if (typeof renderStudentsTable === 'function') renderStudentsTable();
+  } else if (tabName === 'attendance') {
+    if (typeof openToolkitView === 'function') openToolkitView('attendance');
+  } else if (tabName === 'homework') {
+    if (typeof renderHomeworkPage === 'function') renderHomeworkPage();
+  } else if (tabName === 'grades') {
+    if (typeof renderGradesPage === 'function') renderGradesPage();
   } else if (tabName === 'points') {
     renderPointsGrid();
+    if (typeof renderGamificationSubViews === 'function') renderGamificationSubViews();
+  } else if (tabName === 'activities') {
+    if (typeof renderActivitiesHub === 'function') renderActivitiesHub();
+  } else if (tabName === 'reports') {
+    if (typeof renderReportsAnalyticsPage === 'function') renderReportsAnalyticsPage();
+  } else if (tabName === 'settings') {
+    if (typeof renderSettingsPage === 'function') renderSettingsPage();
+  } else if (tabName === 'wheel') {
+    requestAnimationFrame(() => resizeAndDrawWheel());
   } else if (tabName === 'groups') {
     renderGroupsGrid();
   } else if (tabName === 'star') {
@@ -135,7 +196,11 @@ function switchTab(tabName) {
     renderStarCertificatePreview();
   } else if (tabName === 'arena') {
     requestAnimationFrame(() => ensureArenaLoaded());
+  } else if (tabName === 'teacher-tools') {
+    if (typeof renderTeacherToolkit === 'function') renderTeacherToolkit();
   }
+
+  refreshLucideIcons();
 }
 
 const ARENA_PAGE_URL = './arena.html';
@@ -146,6 +211,8 @@ function syncArenaLanguage() {
   if (!__arenaLoaded || !iframe || !iframe.contentWindow) return;
   try {
     iframe.contentWindow.postMessage({ type: 'arena-set-lang', lang: currentAppLang }, '*');
+    const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    iframe.contentWindow.postMessage({ type: 'arena-set-theme', theme }, '*');
   } catch (err) {}
 }
 
@@ -187,12 +254,17 @@ window.addEventListener('message', (e) => {
 
 function updateHeaderClassUI() {
   const select = document.getElementById('header-class-select');
-  select.innerHTML = appState.classes.map(c =>
-    `<option value="${escapeHtml(c.id)}" ${c.id === appState.activeClassId ? 'selected' : ''}>${escapeHtml(c.title)}</option>`
-  ).join('');
+  if (select) {
+    select.innerHTML = appState.classes.map(c =>
+      `<option value="${escapeHtml(c.id)}" ${c.id === appState.activeClassId ? 'selected' : ''}>${escapeHtml(c.title)}</option>`
+    ).join('');
+  }
 
   const activeCls = getActiveClass();
-  document.getElementById('header-student-count').textContent = `${activeCls.students.length} قوتابی`;
+  const countEl = document.getElementById('header-student-count');
+  if (countEl && activeCls) {
+    countEl.textContent = `${activeCls.students.length} قوتابی`;
+  }
 }
 
 function refreshActiveClassViews() {
@@ -204,4 +276,7 @@ function refreshActiveClassViews() {
   syncCertificateFormWithClass();
   renderStarCertificatePreview();
   renderHomeDashboard();
+  if (typeof renderTeacherToolkit === 'function') renderTeacherToolkit();
+  if (typeof renderSaasAllViews === 'function') renderSaasAllViews();
+  refreshLucideIcons();
 }

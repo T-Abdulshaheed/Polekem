@@ -84,177 +84,243 @@ function toggleHomeMoreTools() {
 }
 
 function renderHomeDashboard() {
-  renderHomeRecentTools();
-  setHomeSectionFilter(currentHomeSectionFilter);
   if (!appState || !Array.isArray(appState.classes) || appState.classes.length === 0) return;
   const cls = getActiveClass();
   const prof = appState.profile || {};
+  const todayIso = typeof getTodayIsoDate === 'function' ? getTodayIsoDate() : new Date().toISOString().slice(0, 10);
 
-  // 1. Teacher Profile Banner
+  // 1. Welcome Section
   const avEl = document.getElementById('home-profile-avatar');
   const nameEl = document.getElementById('home-profile-name');
   const schoolEl = document.getElementById('home-profile-school');
   const subjectEl = document.getElementById('home-profile-subject');
   const noteEl = document.getElementById('home-profile-note');
   const dateEl = document.getElementById('home-today-date');
+  const activeChip = document.getElementById('home-active-class-chip');
 
   if (avEl) avEl.textContent = prof.avatar || '👨‍🏫';
-  if (nameEl) {
-    const hasName = Boolean((prof.name || '').trim());
-    nameEl.textContent = hasName ? prof.name.trim() : t('مامۆستا');
-  }
-  if (schoolEl) {
-    const hasSchool = Boolean((prof.school || '').trim());
-    schoolEl.textContent = hasSchool ? prof.school.trim() : t('قوتابخانەکەت زیاد بکە');
-  }
-  if (subjectEl) {
-    const hasSubj = Boolean((prof.subject || '').trim());
-    subjectEl.textContent = hasSubj ? prof.subject.trim() : t('وانە / پسپۆڕی');
-  }
+  if (nameEl) nameEl.textContent = (prof.name || '').trim() || t('مامۆستا');
+  if (schoolEl) schoolEl.textContent = (prof.school || '').trim() || t('قوتابخانەکەت زیاد بکە');
+  if (subjectEl) subjectEl.textContent = (prof.subject || '').trim() || t('وانە / پسپۆڕی');
   if (noteEl) {
     const noteTxt = (prof.note || '').trim();
     noteEl.textContent = noteTxt;
     noteEl.classList.toggle('hidden', !noteTxt);
   }
   if (dateEl) {
-    const locale = currentAppLang === 'en' ? 'en-GB' : 'ar-IQ';
-    dateEl.textContent = new Date().toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
+    const locale = currentAppLang === 'en' ? 'en-US' : 'ar-IQ';
+    dateEl.textContent = new Date().toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   }
+  if (activeChip) activeChip.textContent = cls.title;
 
-  // 2. Global KPIs across all classes
+  // 2. 6 Real-Data Statistics Cards
   let totalStudents = 0;
   let totalPoints = 0;
   let totalParts = 0;
+  let totalEarnedBadges = 0;
   appState.classes.forEach(c => {
-    const stus = c.students || [];
-    totalStudents += stus.length;
-    stus.forEach(s => {
+    (c.students || []).forEach(s => {
+      totalStudents++;
       totalPoints += Number(s.points) || 0;
       totalParts += Number(s.participations) || 0;
+      if (typeof getStudentBadges === 'function') totalEarnedBadges += getStudentBadges(s).length;
     });
   });
 
-  const kpiClasses = document.getElementById('home-kpi-classes');
-  const kpiStudents = document.getElementById('home-kpi-students');
-  const kpiPoints = document.getElementById('home-kpi-points');
-  const kpiParts = document.getElementById('home-kpi-parts');
-  if (kpiClasses) kpiClasses.textContent = String(appState.classes.length);
-  if (kpiStudents) kpiStudents.textContent = String(totalStudents);
-  if (kpiPoints) kpiPoints.textContent = String(totalPoints);
-  if (kpiParts) kpiParts.textContent = String(totalParts);
+  const attSummary = typeof getGlobalAttendanceSummaryForDate === 'function'
+    ? getGlobalAttendanceSummaryForDate(todayIso)
+    : { present: 0, absent: 0, recorded: 0 };
+  const pendingHw = typeof getPendingHomeworkCount === 'function' ? getPendingHomeworkCount() : 0;
+  const avgPerf = typeof getGlobalAveragePerformancePct === 'function' ? getGlobalAveragePerformancePct() : null;
 
-  // 3. Live Section Cards
-  const activeChip = document.getElementById('home-active-class-chip');
-  if (activeChip) activeChip.textContent = cls.title;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  setText('home-kpi-students', totalStudents);
+  setText('home-kpi-present', attSummary.recorded > 0 ? attSummary.present : '—');
+  setText('home-kpi-absent', attSummary.recorded > 0 ? attSummary.absent : '—');
+  setText('home-kpi-classes', appState.classes.length);
+  setText('home-kpi-pending-hw', pendingHw);
+  setText('home-kpi-avg-perf', avgPerf !== null ? `${avgPerf}%` : '—');
 
-  const rosterBadge = document.getElementById('home-card-roster-badge');
-  const rosterMeta = document.getElementById('home-card-roster-meta');
-  if (rosterBadge) rosterBadge.textContent = `${cls.students.length} قوتابی`;
-  if (rosterMeta) rosterMeta.textContent = `${appState.classes.length} پۆل • ${totalStudents} قوتابی`;
-
+  // Also update legacy IDs if present
+  setText('home-kpi-points', totalPoints);
+  setText('home-kpi-parts', totalParts);
   updateHomeWheelCard();
 
-  const activeClassPoints = cls.students.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
-  const sortedActive = [...cls.students].sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
-  const topStudent = sortedActive.length > 0 && (Number(sortedActive[0].points) || 0) > 0 ? sortedActive[0] : null;
-
-  const ptsBadge = document.getElementById('home-card-points-badge');
-  const ptsMeta = document.getElementById('home-card-points-meta');
-  if (ptsBadge) ptsBadge.textContent = `${activeClassPoints} خاڵ`;
-  if (ptsMeta) {
-    ptsMeta.textContent = topStudent
-      ? `پێشەنگ: ${topStudent.name} (${topStudent.points} خاڵ)`
-      : 'هێشتا هیچ خاڵێک لەم پۆلەدا تۆمار نەکراوە.';
-  }
-
-  const grpBadge = document.getElementById('home-card-groups-badge');
-  const grpMeta = document.getElementById('home-card-groups-meta');
-  const activeGroupsCount = Array.isArray(cls.groups) ? cls.groups.length : 0;
-  if (grpBadge) grpBadge.textContent = activeGroupsCount > 0 ? `${activeGroupsCount} گرووپ` : 'ئامادە';
-  if (grpMeta) grpMeta.textContent = activeGroupsCount > 0 ? `${cls.students.length} قوتابی` : 'دابەشکردنی هەڕەمەکیی پۆل';
-
-  const starMeta = document.getElementById('home-card-star-meta');
-  if (starMeta) {
-    starMeta.textContent = (appState.cert && appState.cert.name) || (topStudent ? topStudent.name : '—');
-  }
-
-  const postsBadge = document.getElementById('home-card-posts-badge');
-  if (postsBadge && typeof window.__livePostsCount === 'number') {
-    postsBadge.textContent = `${window.__livePostsCount} پۆست`;
-  }
-
-  // 4. Active Class Top 3 Podium
-  const podiumClassEl = document.getElementById('home-podium-class-name');
-  if (podiumClassEl) podiumClassEl.textContent = cls.title;
-
-  const top3El = document.getElementById('home-top3-list');
-  if (top3El) {
-    const top3 = sortedActive.slice(0, 3);
-    if (top3.length === 0) {
-      top3El.innerHTML = `<div class="py-8 text-center text-xs sm:text-sm font-bold text-calm-muted">هیچ قوتابییەک لەم پۆلەدا تۆمار نەکراوە</div>`;
-    } else {
-      const medals = ['🥇', '🥈', '🥉'];
-      const rowStyles = [
-        'bg-gradient-to-l from-amber-50/95 to-white border-amber-300',
-        'bg-slate-50/90 border-slate-200',
-        'bg-orange-50/45 border-orange-200/80'
-      ];
-      top3El.innerHTML = top3.map((stu, idx) => `
-        <div class="rounded-2xl border-2 ${rowStyles[idx] || 'bg-white border-slate-200'} px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xl shrink-0" data-no-i18n="1">${medals[idx]}</span>
+  // 3. My Classes Cards Grid (Real Data)
+  const myClassesEl = document.getElementById('home-my-classes-grid');
+  if (myClassesEl) {
+    const subjFallback = (prof.subject || '').trim() || t('وانە / پسپۆڕی');
+    const barColors = ['bg-saas-blue', 'bg-saas-teal', 'bg-amber-500', 'bg-indigo-500'];
+    myClassesEl.innerHTML = appState.classes.map((c, idx) => {
+      const isCurrent = c.id === cls.id;
+      const hwPct = typeof getClassHomeworkCompletionPct === 'function' ? getClassHomeworkCompletionPct(c.id) : null;
+      const perfPct = typeof getClassAveragePerformancePct === 'function' ? getClassAveragePerformancePct(c.id) : null;
+      const cPts = (c.students || []).reduce((a, s) => a + (Number(s.points) || 0), 0);
+      return `
+        <div class="saas-card saas-card-hover p-4 flex flex-col justify-between gap-3 ${isCurrent ? 'border-saas-blue ring-1 ring-saas-blue/30' : ''}">
+          <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-black text-sm sm:text-base text-calm-ink truncate" data-no-i18n="1">${escapeHtml(stu.name)}</div>
-              <div class="text-[11px] font-bold text-calm-muted">${Number(stu.participations) || 0} بەشداری</div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${barColors[idx % barColors.length]} shrink-0"></span>
+                <h4 class="font-black text-sm sm:text-base text-calm-ink truncate" data-no-i18n="1">${escapeHtml(c.title)}</h4>
+              </div>
+              <div class="text-[11px] font-bold text-calm-muted mt-0.5 truncate" data-no-i18n="1">${escapeHtml(subjFallback)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark font-black text-[11px] shrink-0">${c.students.length} ${escapeHtml(t('قوتابی'))}</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+            <div class="rounded-xl bg-slate-50 px-2.5 py-1.5 flex items-center justify-between">
+              <span class="text-calm-muted">${escapeHtml(t('ئەرکەکان'))}</span>
+              <span class="font-black text-teal-600 tabular-nums">${hwPct !== null ? hwPct + '%' : '—'}</span>
+            </div>
+            <div class="rounded-xl bg-slate-50 px-2.5 py-1.5 flex items-center justify-between">
+              <span class="text-calm-muted">${escapeHtml(t('ئاست'))}</span>
+              <span class="font-black text-saas-blue tabular-nums">${perfPct !== null ? perfPct + '%' : (cPts + ' ' + t('خاڵ'))}</span>
             </div>
           </div>
-          <span class="px-3 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm shrink-0">${Number(stu.points) || 0} خاڵ</span>
+
+          <button type="button" onclick="switchClass('${escapeHtml(c.id)}'); switchTab('roster');"
+            class="smart-btn w-full py-2 rounded-xl ${isCurrent ? 'bg-saas-blue text-white' : 'bg-calm-tealSoft hover:bg-saas-blue hover:text-white text-calm-tealDark'} font-black text-xs transition flex items-center justify-center gap-1.5">
+            <span>${escapeHtml(t('کردنەوەی پۆل'))}</span>
+            <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 4. Today's Schedule Timeline (Real Timetable Data)
+  const schedEl = document.getElementById('home-today-schedule');
+  if (schedEl) {
+    const tk = typeof ensureToolkitState === 'function' ? ensureToolkitState() : (appState.toolkit || {});
+    const tt = tk.timetable || { daysCount: 5, periodsCount: 6, periodTimes: [], cells: {} };
+    const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+    const dayOrder = tt.daysCount === 6 ? [6, 0, 1, 2, 3, 4] : [0, 1, 2, 3, 4];
+    const rowIdx = dayOrder.indexOf(jsDay);
+    const periods = [];
+    if (rowIdx !== -1) {
+      for (let pi = 0; pi < (tt.periodsCount || 6); pi++) {
+        const cell = tt.cells && tt.cells[`${rowIdx}_${pi}`];
+        if (cell && (cell.className || cell.subject)) {
+          periods.push({
+            num: pi + 1,
+            time: (tt.periodTimes && tt.periodTimes[pi]) || `P${pi + 1}`,
+            className: cell.className || '',
+            subject: cell.subject || ''
+          });
+        }
+      }
+    }
+
+    if (periods.length === 0) {
+      schedEl.innerHTML = `
+        <div class="py-8 text-center space-y-2.5">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-slate-100 text-calm-muted flex items-center justify-center">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs font-bold text-calm-muted">${escapeHtml(t('هیچ وانەیەک بۆ ئەمڕۆ لە خشتەکەتدا تۆمار نەکراوە'))}</div>
+          <button type="button" onclick="playUiClick('tab'); switchTab('teacher-tools'); openToolkitView('timetable');"
+            class="smart-btn px-3.5 py-1.5 rounded-xl bg-calm-tealSoft hover:bg-saas-blue hover:text-white text-calm-tealDark font-black text-xs transition">
+            ${escapeHtml(t('ڕێکخستنی خشتەی هەفتانە'))}
+          </button>
+        </div>
+      `;
+    } else {
+      schedEl.innerHTML = `<div class="space-y-2.5 relative">${periods.map(p => `
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-saas-blue text-white font-black text-[11px] tabular-nums shrink-0">${escapeHtml(p.time)}</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs sm:text-sm text-calm-ink truncate" data-no-i18n="1">${escapeHtml(p.className || p.subject)}</div>
+            ${p.className && p.subject ? `<div class="text-[11px] font-bold text-calm-muted truncate" data-no-i18n="1">${escapeHtml(p.subject)}</div>` : ''}
+          </div>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white border border-slate-200 text-calm-muted shrink-0">${escapeHtml(t('وانەی'))} ${p.num}</span>
+        </div>
+      `).join('')}</div>`;
+    }
+  }
+
+  // 5. Recent Activities Feed (100% Real System Activity Log)
+  const actEl = document.getElementById('home-recent-activities');
+  if (actEl) {
+    const logs = (appState.saas && Array.isArray(appState.saas.activityLog)) ? appState.saas.activityLog.slice(0, 6) : [];
+    if (logs.length === 0) {
+      actEl.innerHTML = `
+        <div class="py-8 text-center space-y-2">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-slate-100 text-calm-muted flex items-center justify-center">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs font-bold text-calm-muted">${escapeHtml(t('هێشتا هیچ چالاکییەک تۆمار نەکراوە؛ چالاکییەکانی ئەمڕۆت لێرە دەردەکەون'))}</div>
+        </div>
+      `;
+    } else {
+      actEl.innerHTML = logs.map(item => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/75">
+          <span class="w-8 h-8 rounded-xl bg-calm-tealSoft text-saas-blue flex items-center justify-center shrink-0">
+            <i data-lucide="${escapeHtml(item.icon || 'activity')}" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-black text-calm-ink truncate">${escapeHtml(t(item.title))}</div>
+            <div class="text-[11px] font-semibold text-calm-muted truncate" data-no-i18n="1">${escapeHtml(item.detail || '')}</div>
+          </div>
+          <span class="text-[10px] font-bold text-calm-muted shrink-0">${escapeHtml(formatTimeAgo(item.timestamp))}</span>
         </div>
       `).join('');
     }
   }
 
-  // 5. All Classes Comparison
-  const compEl = document.getElementById('home-classes-comparison');
-  if (compEl) {
-    const stats = appState.classes.map((c, idx) => {
-      const stus = c.students || [];
-      const pts = stus.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
-      const avg = stus.length > 0 ? (pts / stus.length).toFixed(1) : '0.0';
-      return { cls: c, idx, count: stus.length, pts, avg };
-    });
-    const maxClassPts = Math.max(1, ...stats.map(x => x.pts));
+  // 6. Gamification Overview (Top Students, Points, Badges, Latest Rewards)
+  setText('home-gam-total-points', totalPoints);
+  setText('home-gam-badges-count', totalEarnedBadges);
 
-    compEl.innerHTML = stats.map(item => {
-      const isCurrent = item.cls.id === cls.id;
-      const pct = Math.round((item.pts / maxClassPts) * 100);
-      return `
-        <button type="button" onclick="switchClass('${escapeHtml(item.cls.id)}');"
-          class="smart-btn w-full text-start rounded-2xl border-2 p-3.5 transition ${
-            isCurrent
-              ? 'border-calm-teal bg-calm-tealSoft/30 shadow-xs'
-              : 'border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-calm-teal/40'
-          }">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-black text-sm sm:text-base text-calm-ink truncate" data-no-i18n="1">${escapeHtml(item.cls.title)}</span>
-              ${isCurrent ? '<span class="px-2 py-0.5 rounded-md bg-calm-teal text-white text-[10px] font-black shrink-0">پۆلی چالاک</span>' : ''}
-            </div>
-            <div class="flex items-center gap-2 text-xs font-extrabold shrink-0">
-              <span class="text-calm-muted">${item.count} قوتابی</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-black">${item.pts} خاڵ</span>
+  const podiumClassEl = document.getElementById('home-podium-class-name');
+  if (podiumClassEl) podiumClassEl.textContent = cls.title;
+
+  const sortedActive = [...(cls.students || [])].sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
+  const top3El = document.getElementById('home-top3-list');
+  if (top3El) {
+    const top3 = sortedActive.slice(0, 3);
+    if (top3.length === 0) {
+      top3El.innerHTML = `<div class="py-6 text-center text-xs font-bold text-calm-muted">${escapeHtml(t('هیچ قوتابییەک لەم پۆلەدا تۆمار نەکراوە'))}</div>`;
+    } else {
+      const rankPill = [
+        'bg-amber-400 text-slate-900',
+        'bg-slate-400 text-white',
+        'bg-orange-400 text-white'
+      ];
+      top3El.innerHTML = top3.map((stu, idx) => `
+        <button type="button" onclick="openStudentProfileModal('${escapeHtml(stu.id)}');"
+          class="smart-btn w-full text-start rounded-xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-saas-blue/40 px-3 py-2.5 flex items-center justify-between gap-2 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg ${rankPill[idx]} font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="font-black text-xs sm:text-sm text-calm-ink truncate" data-no-i18n="1">${escapeHtml(stu.name)}</div>
+              <div class="text-[10px] font-bold text-calm-muted">${Number(stu.participations) || 0} ${escapeHtml(t('بەشداری'))}</div>
             </div>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="flex-1 h-2 rounded-full bg-slate-200/85 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300 ${['bg-gradient-to-l from-emerald-500 to-teal-500', 'bg-gradient-to-l from-calm-teal to-indigo-500', 'bg-gradient-to-l from-purple-500 to-calm-teal', 'bg-gradient-to-l from-amber-500 to-orange-500'][item.idx % 4]}" style="width: ${item.pts > 0 ? Math.max(6, pct) : 0}%;"></div>
-            </div>
-            <span class="text-[11px] font-bold text-calm-muted shrink-0">تێکڕا: ${item.avg} خاڵ</span>
-          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-calm-tealSoft text-calm-tealDark font-black text-xs shrink-0 tabular-nums">${Number(stu.points) || 0} ${escapeHtml(t('خاڵ'))}</span>
         </button>
-      `;
-    }).join('');
+      `).join('');
+    }
   }
+
+  const latestRwEl = document.getElementById('home-gam-latest-rewards');
+  if (latestRwEl) {
+    const rws = (appState.saas && Array.isArray(appState.saas.rewardsHistory)) ? appState.saas.rewardsHistory.slice(0, 3) : [];
+    if (rws.length === 0) {
+      latestRwEl.innerHTML = `<div class="text-[11px] font-semibold text-calm-muted">${escapeHtml(t('هێشتا هیچ پاداشتێک نەدراوە'))}</div>`;
+    } else {
+      latestRwEl.innerHTML = rws.map(r => `
+        <div class="flex items-center justify-between text-xs py-1">
+          <span class="font-bold text-calm-ink truncate" data-no-i18n="1">${escapeHtml(r.studentName)}</span>
+          <span class="font-black ${r.delta > 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${r.delta > 0 ? '+' : ''}${r.delta}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  if (typeof renderNotificationsCenter === 'function') renderNotificationsCenter();
+  refreshLucideIcons();
 }
 
 function renderProfileAvatarPicker() {

@@ -1,3 +1,52 @@
+/* =========================================================================
+   POLAKAM v12 — MODERN EDTECH SAAS + GAMIFICATION DESIGN SYSTEM
+========================================================================= */
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-soft: #EFF6FF;
+  --navy: #102A43;
+  --navy-hover: #1B3A57;
+  --navy-deep: #0B1E33;
+  --teal: #14B8A6;
+  --teal-dark: #0D9488;
+  --teal-soft: #F0FDFA;
+  --gold: #F59E0B;
+  --gold-soft: #FFFBEB;
+  --bg: #F4F7FB;
+  --card: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --text-primary: #172B4D;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+  --shadow-card: 0 4px 20px -6px rgba(16, 42, 67, 0.06), 0 1px 3px rgba(16, 42, 67, 0.03);
+  --shadow-hover: 0 12px 28px -10px rgba(37, 99, 235, 0.16), 0 4px 10px -4px rgba(16, 42, 67, 0.06);
+  --sidebar-w: 264px;
+  --sidebar-collapsed-w: 76px;
+}
+
+html.dark {
+  --primary: #3B82F6;
+  --primary-dark: #2563EB;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --navy: #091422;
+  --navy-hover: #13253B;
+  --navy-deep: #060E18;
+  --teal: #2DD4BF;
+  --teal-dark: #14B8A6;
+  --teal-soft: rgba(20, 184, 166, 0.14);
+  --gold: #FBBF24;
+  --gold-soft: rgba(245, 158, 11, 0.16);
+  --bg: #0B1524;
+  --card: #122136;
+  --surface-alt: #182B45;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border: #1F3552;
+  --shadow-card: 0 6px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -10,24 +59,39 @@ html, body {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #F4F7FF;
-  color: #202438;
-  font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Noto Sans Arabic', 'Inter', system-ui, -apple-system, Tahoma, Arial, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Full-screen desktop app shell fitting inside 100dvh without outer vertical scrolling */
+html[lang="en"] body {
+  font-family: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+/* ==================== APP SHELL & FIXED SIDEBAR ARCHITECTURE ==================== */
 #app-shell {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  background: var(--bg);
 }
 
 #app-shell.hidden,
 #auth-gate.hidden {
   display: none !important;
+}
+
+#app-content-column {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 #main-workspace {
@@ -46,6 +110,8 @@ html, body {
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .tab-panel.active {
@@ -53,122 +119,295 @@ html, body {
   flex-direction: column;
 }
 
-/* Clean airy SaaS cards inspired by modern educational dashboards */
-.calm-card {
-  background: #FFFFFF;
-  border: 1px solid #E4E8FA;
-  box-shadow: 0 4px 20px -8px rgba(45, 36, 82, 0.06), 0 1px 3px rgba(45, 36, 82, 0.03);
+/* ==================== MODERN SAAS CARDS & SURFACES ==================== */
+.calm-card,
+.saas-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
 }
 
-/* Custom subtle scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(226, 232, 240, 0.45);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBC5DC;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #5D63E8;
+.saas-card-hover:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
 }
 
-/* Tactile smartboard button transitions */
+.saas-topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Tactile buttons */
 .smart-btn {
-  transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 .smart-btn:active {
   transform: scale(0.97);
 }
 
-/* Slide-over navigation drawer items (Clean light sidebar matching modern EdTech design) */
+/* ==================== DARK NAVY COLLAPSIBLE SIDEBAR ==================== */
+#nav-drawer {
+  background: var(--navy);
+  color: #E2E8F0;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-w);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+  z-index: 45;
+}
+
+/* Desktop fixed sidebar >= 1024px */
+@media (min-width: 1024px) {
+  #nav-drawer {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    height: 100%;
+    box-shadow: 0 0 28px rgba(16, 42, 67, 0.14);
+  }
+  #nav-drawer-backdrop {
+    display: none !important;
+  }
+  body.sidebar-collapsed #nav-drawer {
+    width: var(--sidebar-collapsed-w);
+  }
+  body.sidebar-collapsed #nav-drawer .sb-label,
+  body.sidebar-collapsed #nav-drawer .sb-group-title,
+  body.sidebar-collapsed #nav-drawer .sb-brand-text,
+  body.sidebar-collapsed #nav-drawer .sb-footer-text,
+  body.sidebar-collapsed #nav-drawer .sb-badge {
+    display: none !important;
+  }
+  body.sidebar-collapsed #nav-drawer .nav-tab {
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+  body.sidebar-collapsed #nav-drawer .sb-header-row {
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+  body.sidebar-collapsed #nav-drawer .sb-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  body.sidebar-collapsed #sidebar-collapse-icon {
+    transform: rotate(180deg);
+  }
+}
+
+/* Mobile / Tablet slide-over drawer < 1024px */
+@media (max-width: 1023px) {
+  #nav-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 286px;
+    max-width: 85vw;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html[dir="rtl"] #nav-drawer {
+    right: 0;
+    left: auto;
+  }
+  html[dir="rtl"] #nav-drawer.drawer-closed {
+    transform: translateX(100%);
+  }
+  html[dir="ltr"] #nav-drawer {
+    left: 0;
+    right: auto;
+  }
+  html[dir="ltr"] #nav-drawer.drawer-closed {
+    transform: translateX(-100%);
+  }
+}
+
+#nav-drawer-backdrop {
+  background: rgba(11, 21, 36, 0.52);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.22s ease;
+}
+
 .nav-tab {
-  color: #4B5168;
+  color: #CBD5E1;
   border: 1px solid transparent;
   width: 100%;
   justify-content: flex-start;
-  text-align: right;
+  text-align: start;
+  border-radius: 12px;
+  position: relative;
 }
 .nav-tab:hover:not(.nav-tab-active) {
-  background: #F0F3FF;
-  color: #202438;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
 }
 .nav-tab-active {
-  background: #EEF0FF;
-  color: #5D63E8 !important;
-  border-color: #D4D9FB;
-  box-shadow: 0 2px 8px -4px rgba(93, 99, 232, 0.22);
-}
-#nav-drawer-backdrop {
-  background: rgba(31, 29, 43, 0.22);
-  backdrop-filter: blur(2px);
-  transition: opacity 0.22s ease;
-}
-#nav-drawer {
-  background-color: #FCFBFD !important;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-html[dir="rtl"] #nav-drawer.drawer-closed {
-  transform: translateX(100%);
-}
-html[dir="ltr"] #nav-drawer {
-  right: auto;
-  left: 0;
-  border-left-width: 0;
-  border-right-width: 1px;
-}
-html[dir="ltr"] #nav-drawer.drawer-closed {
-  transform: translateX(-100%);
-}
-html[dir="ltr"] .nav-tab {
-  text-align: left;
-}
-html[dir="ltr"] #menu-posts-dot {
-  left: auto;
-  right: -0.25rem;
-}
-html[dir="ltr"] #auth-modal-close-btn {
-  left: auto;
-  right: 1rem;
-}
-html[dir="ltr"] #post-lightbox-close {
-  left: auto;
-  right: 1.25rem;
-}
-html[dir="ltr"] #toast-container {
-  left: auto;
-  right: 1rem;
-}
-html[dir="ltr"] #gate-lang-wrap {
-  left: auto;
-  right: 1rem;
-}
-html[dir="rtl"] .lang-menu-pop {
-  left: 0;
-  right: auto;
-}
-html[dir="ltr"] .lang-menu-pop {
-  right: 0;
-  left: auto;
-}
-html[dir="ltr"] .cert-footer-sig {
-  text-align: left;
-}
-html[dir="ltr"] .cert-footer-date {
-  text-align: right;
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.58);
 }
 
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+#nav-drawer ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); }
+
+/* RTL / LTR directional helpers */
+html[dir="ltr"] #auth-modal-close-btn { left: auto; right: 1rem; }
+html[dir="ltr"] #post-lightbox-close { left: auto; right: 1.25rem; }
+html[dir="ltr"] #toast-container { left: auto; right: 1rem; }
+html[dir="ltr"] #gate-lang-wrap { left: auto; right: 1rem; }
+html[dir="rtl"] .lang-menu-pop,
+html[dir="rtl"] .topbar-popover { left: 0; right: auto; }
+html[dir="ltr"] .lang-menu-pop,
+html[dir="ltr"] .topbar-popover { right: 0; left: auto; }
+html[dir="ltr"] .cert-footer-sig { text-align: left; }
+html[dir="ltr"] .cert-footer-date { text-align: right; }
+
+/* ==================== COMPREHENSIVE DARK MODE SUPPORT ==================== */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: var(--card) !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/90,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/75,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-\[\#F4F7FF\],
+html.dark .bg-\[\#F4F7FB\],
+html.dark .bg-\[\#FAF9FC\] {
+  background-color: var(--surface-alt) !important;
+}
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/90 {
+  background-color: #1A2E47 !important;
+}
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/75 {
+  background-color: #243B57 !important;
+}
+html.dark .bg-calm-tealSoft,
+html.dark .bg-calm-tealSoft\/80,
+html.dark .bg-calm-tealSoft\/75,
+html.dark .bg-calm-tealSoft\/60,
+html.dark .bg-calm-tealSoft\/50,
+html.dark .bg-calm-tealSoft\/45,
+html.dark .bg-calm-tealSoft\/30,
+html.dark .bg-blue-50,
+html.dark .bg-sky-50,
+html.dark .bg-emerald-50,
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/45,
+html.dark .bg-rose-50,
+html.dark .bg-purple-50,
+html.dark .bg-orange-50 {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+}
+html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
+html.dark .bg-amber-50, html.dark .bg-amber-50\/50 { background-color: rgba(245, 158, 11, 0.15) !important; }
+html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
+html.dark .bg-teal-50, html.dark .bg-sky-50 { background-color: rgba(20, 184, 166, 0.14) !important; }
+
+html.dark .text-calm-ink,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: var(--text-primary) !important;
+}
+html.dark .text-calm-muted,
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: var(--text-secondary) !important;
+}
+html.dark .text-calm-tealDark {
+  color: #93C5FD !important;
+}
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #FDE68A !important;
+}
+html.dark .text-rose-700,
+html.dark .text-rose-800 {
+  color: #FDA4AF !important;
+}
+html.dark .text-sky-800,
+html.dark .text-sky-900 {
+  color: #7DD3FC !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-200\/85,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-300,
+html.dark .border-\[\#E4E8FA\],
+html.dark .border-\[\#EAE7F2\],
+html.dark .border-\[\#DCE1F8\],
+html.dark .border-\[\#E2E8F0\] {
+  border-color: var(--border) !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: #0F1C2E !important;
+  color: #F1F5F9 !important;
+  border-color: #274060 !important;
+}
+
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #1F3552 !important;
+}
+
+/* Keep light preview cards readable even in dark mode (A4 documents & certificates) */
+html.dark .tk-a4-sheet,
+html.dark .modern-cert-outer {
+  color: #172B4D !important;
+}
+html.dark .tk-a4-sheet {
+  background-color: #FFFFFF !important;
+}
+html.dark .tk-a4-sheet .text-calm-ink,
+html.dark .tk-a4-sheet .text-slate-700 {
+  color: #172B4D !important;
+}
+html.dark .tk-a4-sheet .text-calm-muted,
+html.dark .tk-a4-sheet .text-slate-600 {
+  color: #64748B !important;
+}
+html.dark .tk-a4-sheet .bg-slate-50,
+html.dark .tk-a4-sheet .bg-slate-50\/70 {
+  background-color: #F8FAFC !important;
+}
+
+/* ==================== ANIMATIONS ==================== */
 @keyframes popIn {
-  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  0% { opacity: 0; transform: scale(0.95) translateY(6px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 .animate-pop {
-  animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  animation: popIn 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
 @keyframes pulseAlert {
@@ -185,24 +424,17 @@ html[dir="ltr"] .cert-footer-date {
   background: linear-gradient(145deg, #FFFDF9 0%, #FCF6E9 50%, #F5E9D2 100%);
   border-radius: 26px;
   padding: 12px;
-  box-shadow:
-    0 24px 55px -16px rgba(62, 23, 15, 0.25),
-    0 4px 16px rgba(126, 46, 34, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 55px -16px rgba(62, 23, 15, 0.22), 0 4px 16px rgba(126, 46, 34, 0.08);
   border: 2.5px solid #7E2E22;
   overflow: hidden;
 }
-
 .modern-cert-inner {
   position: relative;
   border-radius: 18px;
   border: 1.5px solid rgba(200, 146, 54, 0.65);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(252, 246, 233, 0.52) 55%, rgba(244, 231, 206, 0.45) 100%);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(252, 246, 233, 0.52) 55%, rgba(244, 231, 206, 0.45) 100%);
   overflow: hidden;
 }
-
-/* Subtle modern corner brackets */
 .cert-bracket {
   position: absolute;
   width: 28px;
@@ -220,103 +452,122 @@ html[dir="ltr"] .cert-footer-date {
   border-radius: 9999px;
   background: linear-gradient(90deg, transparent 0%, #C89236 18%, #7E2E22 50%, #C89236 82%, transparent 100%);
 }
-
 .cert-capsule {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(126, 46, 34, 0.22);
-  box-shadow: 0 4px 12px -4px rgba(92, 31, 22, 0.1);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(16, 42, 67, 0.14);
+  box-shadow: 0 4px 12px -4px rgba(16, 42, 67, 0.08);
 }
 
-/* Clean landscape print styles for ONLY the certificate */
+.modern-cert-outer.tpl-modern {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EFF6FF 55%, #DBEAFE 100%);
+  border-color: #2563EB;
+  box-shadow: 0 24px 55px -16px rgba(37, 99, 235, 0.26);
+}
+.modern-cert-outer.tpl-modern .modern-cert-inner {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.55) 100%);
+}
+.modern-cert-outer.tpl-modern .cert-bracket { border-color: #2563EB; }
+.modern-cert-outer.tpl-modern .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #14B8A6 18%, #2563EB 50%, #14B8A6 82%, transparent 100%);
+}
+
+.modern-cert-outer.tpl-kids {
+  background: linear-gradient(145deg, #F0F9FF 0%, #FEFCE8 50%, #F0FDFA 100%);
+  border-color: #14B8A6;
+  border-width: 3px;
+}
+.modern-cert-outer.tpl-kids .modern-cert-inner {
+  border-color: rgba(245, 158, 11, 0.55);
+  border-style: dashed;
+  border-width: 2px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.94) 0%, rgba(240, 253, 250, 0.6) 100%);
+}
+.modern-cert-outer.tpl-kids .cert-bracket { border-color: #F59E0B; }
+.modern-cert-outer.tpl-kids .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #14B8A6 20%, #2563EB 50%, #F59E0B 80%, transparent 100%);
+}
+
+.modern-cert-outer.tpl-formal {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+  border-color: #102A43;
+}
+.modern-cert-outer.tpl-formal .modern-cert-inner {
+  border-color: rgba(245, 158, 11, 0.72);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+.modern-cert-outer.tpl-formal .cert-bracket { border-color: #102A43; }
+.modern-cert-outer.tpl-formal .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #F59E0B 22%, #102A43 50%, #F59E0B 78%, transparent 100%);
+}
+
+/* ==================== TEACHER TOOLKIT A4 DOCUMENT STYLING ==================== */
+.tk-a4-sheet {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -16px rgba(16, 42, 67, 0.14);
+}
+.tk-write-line {
+  border-bottom: 1.5px dashed #94A3B8;
+  height: 28px;
+  width: 100%;
+}
+
+/* ==================== PRINT RULES ==================== */
 @media print {
-  @page {
-    size: A4 landscape;
-    margin: 8mm;
-  }
+  @page { size: A4 landscape; margin: 8mm; }
   html, body {
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
     background: #FFFFFF !important;
+    color: #172B4D !important;
   }
-  #auth-gate,
-  #gate-lang-wrap,
-  #app-shell,
-  #confirm-modal,
-  #class-modal,
-  #profile-modal,
-  #report-modal,
-  #pwa-modal,
-  #post-lightbox-modal,
-  #auth-modal,
-  #mobile-bottom-nav,
-  #nav-drawer-backdrop,
-  #nav-drawer,
-  #toast-container,
-  #cert-confetti-canvas,
-  #cert-fullscreen-actions {
+  #auth-gate, #gate-lang-wrap, #app-shell, #confirm-modal, #class-modal,
+  #profile-modal, #report-modal, #pwa-modal, #post-lightbox-modal, #auth-modal,
+  #student-profile-modal, #tk-tt-cell-modal, #mobile-bottom-nav,
+  #nav-drawer-backdrop, #nav-drawer, #toast-container,
+  #cert-confetti-canvas, #cert-fullscreen-actions {
     display: none !important;
   }
   #cert-fullscreen-overlay {
     display: flex !important;
     position: static !important;
-    inset: auto !important;
     width: 100% !important;
     height: 190mm !important;
     max-height: 190mm !important;
     background: #FFFFFF !important;
-    backdrop-filter: none !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
-    align-items: stretch !important;
-    justify-content: stretch !important;
   }
   #cert-fullscreen-stage {
     display: flex !important;
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
-    opacity: 1 !important;
-    transform: none !important;
     animation: none !important;
-    box-shadow: none !important;
   }
-  #cert-fullscreen-stage *,
-  .modern-cert-outer,
-  .modern-cert-inner {
+  #cert-fullscreen-stage *, .modern-cert-outer, .modern-cert-inner {
     animation: none !important;
     transition: none !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  .modern-cert-outer {
+  .modern-cert-outer, .modern-cert-inner {
     width: 100% !important;
     height: 100% !important;
     box-shadow: none !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
   }
-  .modern-cert-inner {
-    width: 100% !important;
-    height: 100% !important;
-  }
-  /* Report Print Mode (when printing Class Report instead of Certificate) */
-  body.printing-report #cert-fullscreen-overlay {
-    display: none !important;
-  }
+  body.printing-report #cert-fullscreen-overlay { display: none !important; }
   body.printing-report #report-modal {
     display: block !important;
     position: static !important;
-    inset: auto !important;
     background: #FFFFFF !important;
-    backdrop-filter: none !important;
     padding: 0 !important;
-    margin: 0 !important;
-    overflow: visible !important;
   }
   body.printing-report #report-modal-box {
     max-width: none !important;
@@ -326,68 +577,78 @@ html[dir="ltr"] .cert-footer-date {
     overflow: visible !important;
     box-shadow: none !important;
     border: 0 !important;
-    border-radius: 0 !important;
+  }
+  body.printing-report #report-modal-scroll { overflow: visible !important; max-height: none !important; }
+  body.printing-report .no-print { display: none !important; }
+  body.printing-report * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body.printing-batch-certs #cert-fullscreen-overlay,
+  body.printing-batch-certs #cert-batch-modal { display: none !important; }
+  body.printing-batch-certs #cert-batch-print-area { display: block !important; width: 100% !important; }
+  body.printing-batch-certs .batch-print-page {
+    width: 100% !important;
+    height: 190mm !important;
+    max-height: 190mm !important;
+    display: flex !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  body.printing-batch-certs .batch-print-page:last-child { page-break-after: auto !important; break-after: auto !important; }
+  body.printing-batch-certs #cert-batch-print-area * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body.printing-toolkit-doc #cert-fullscreen-overlay,
+  body.printing-toolkit-doc #cert-batch-modal,
+  body.printing-toolkit-doc #cert-batch-print-area,
+  body.printing-toolkit-doc #report-modal { display: none !important; }
+  body.printing-toolkit-doc #toolkit-print-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
-    animation: none !important;
+    background: #FFFFFF !important;
   }
-  body.printing-report #report-modal-scroll {
-    overflow: visible !important;
-    max-height: none !important;
+  body.printing-toolkit-doc #toolkit-print-area .tk-a4-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 4mm !important;
   }
-  body.printing-report .no-print {
-    display: none !important;
-  }
-  body.printing-report * {
+  body.printing-toolkit-doc #toolkit-print-area * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 }
 
 /* ==================== MOBILE UX, SAFE AREAS & BOTTOM NAV ==================== */
-#app-shell > header {
-  padding-top: max(0.625rem, env(safe-area-inset-top, 0px));
-  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
-  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
-}
-
-#nav-drawer {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+#app-content-column > header {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
 }
 
 #mobile-bottom-nav {
+  background: var(--card);
+  border-top: 1px solid var(--border);
   padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -6px 24px -10px rgba(31, 29, 43, 0.08);
+  box-shadow: 0 -6px 24px -10px rgba(16, 42, 67, 0.1);
 }
 
 .mobile-nav-item {
-  color: #6E748C;
+  color: var(--text-secondary);
   border: 1px solid transparent;
 }
-
 .mobile-nav-item:hover:not(.mobile-nav-active) {
-  background: #F0F3FF;
-  color: #202438;
+  background: var(--primary-soft);
+  color: var(--text-primary);
 }
-
 .mobile-nav-active {
-  background: #EEF0FF;
-  color: #5D63E8 !important;
-  border-color: #D4D9FB;
-}
-
-.tab-panel {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+  background: var(--primary-soft);
+  color: var(--primary) !important;
+  border-color: rgba(37, 99, 235, 0.24);
 }
 
 @media (max-width: 767px) {
-  /* Lift toast notifications above mobile bottom nav + safe area */
   #toast-container {
     bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
   }
-
-  /* Prevent iOS Safari auto-zoom on input focus & ensure comfortable 44px touch targets */
   #app-shell input[type="text"],
   #app-shell input[type="email"],
   #app-shell input[type="password"],
@@ -400,103 +661,7 @@ html[dir="ltr"] .cert-footer-date {
   #class-modal input {
     font-size: 16px;
   }
-
-  #app-shell .smart-btn {
-    min-height: 44px;
-  }
-
-  /* Keep header controls compact and clean on phones */
-  #app-shell > header .smart-btn,
-  #app-shell > header select {
-    min-height: 40px;
-  }
-
-  /* Give Spin Wheel generous vertical room on portrait phone screens */
-  #wheel-stage {
-    min-height: 270px;
-  }
-
-  /* Compact workspace padding on small screens */
-  #main-workspace {
-    padding: 0.625rem 0.625rem 0.75rem;
-  }
-}
-
-/* ==================== CERTIFICATE TEMPLATE THEMES (4 STYLES) ==================== */
-/* Template 2: Modern Indigo-Blue (#5D63E8) */
-.modern-cert-outer.tpl-modern {
-  background: linear-gradient(145deg, #FFFFFF 0%, #F4F7FF 55%, #E7ECFF 100%);
-  border-color: #5D63E8;
-  box-shadow: 0 24px 55px -16px rgba(93, 99, 232, 0.28), 0 4px 16px rgba(93, 99, 232, 0.08);
-}
-.modern-cert-outer.tpl-modern .modern-cert-inner {
-  border-color: rgba(93, 99, 232, 0.35);
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(238, 240, 255, 0.55) 100%);
-}
-.modern-cert-outer.tpl-modern .cert-bracket { border-color: #5D63E8; }
-.modern-cert-outer.tpl-modern .cert-name-underline {
-  background: linear-gradient(90deg, transparent 0%, #7E84F7 18%, #5D63E8 50%, #7E84F7 82%, transparent 100%);
-}
-
-/* Template 3: Playful Kids Stars */
-.modern-cert-outer.tpl-kids {
-  background: linear-gradient(145deg, #F0F9FF 0%, #FEFCE8 50%, #ECFDF5 100%);
-  border-color: #0284C7;
-  border-width: 3px;
-  box-shadow: 0 24px 55px -16px rgba(2, 132, 199, 0.25);
-}
-.modern-cert-outer.tpl-kids .modern-cert-inner {
-  border-color: rgba(245, 158, 11, 0.55);
-  border-style: dashed;
-  border-width: 2px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.6) 100%);
-}
-.modern-cert-outer.tpl-kids .cert-bracket { border-color: #F59E0B; }
-.modern-cert-outer.tpl-kids .cert-name-underline {
-  background: linear-gradient(90deg, transparent 0%, #10B981 20%, #0284C7 50%, #F59E0B 80%, transparent 100%);
-}
-
-/* Template 4: Formal Navy & Champagne Gold */
-.modern-cert-outer.tpl-formal {
-  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
-  border-color: #1E293B;
-  box-shadow: 0 24px 55px -16px rgba(15, 23, 42, 0.25);
-}
-.modern-cert-outer.tpl-formal .modern-cert-inner {
-  border-color: rgba(200, 146, 54, 0.75);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-}
-.modern-cert-outer.tpl-formal .cert-bracket { border-color: #1E293B; }
-.modern-cert-outer.tpl-formal .cert-name-underline {
-  background: linear-gradient(90deg, transparent 0%, #C89236 22%, #1E293B 50%, #C89236 78%, transparent 100%);
-}
-
-@media print {
-  /* Batch Certificates Multi-Page Print Mode */
-  body.printing-batch-certs #cert-fullscreen-overlay,
-  body.printing-batch-certs #cert-batch-modal {
-    display: none !important;
-  }
-  body.printing-batch-certs #cert-batch-print-area {
-    display: block !important;
-    width: 100% !important;
-  }
-  body.printing-batch-certs .batch-print-page {
-    width: 100% !important;
-    height: 190mm !important;
-    max-height: 190mm !important;
-    display: flex !important;
-    align-items: stretch !important;
-    justify-content: stretch !important;
-    page-break-after: always !important;
-    break-after: page !important;
-  }
-  body.printing-batch-certs .batch-print-page:last-child {
-    page-break-after: auto !important;
-    break-after: auto !important;
-  }
-  body.printing-batch-certs #cert-batch-print-area * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+  #app-shell .smart-btn { min-height: 40px; }
+  #wheel-stage { min-height: 270px; }
+  #main-workspace { padding: 0.625rem 0.625rem 0.75rem; }
 }

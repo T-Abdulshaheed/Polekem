@@ -29,21 +29,21 @@ const CERT_TEMPLATES = {
   },
   modern: {
     outerCls: 'tpl-modern',
-    accentHex: '#5D63E8',
-    accentGrad: 'from-[#565CE6] via-[#666CF0] to-[#4A50D4]',
+    accentHex: '#2563EB',
+    accentGrad: 'from-[#2563EB] via-[#666CF0] to-[#1D4ED8]',
     accentText: '#FFFFFF',
-    subHex: '#5D63E8',
-    nameHex: '#202438',
+    subHex: '#2563EB',
+    nameHex: '#172B4D',
     bodyHex: '#475569',
-    ringStroke: '#7E84F7',
-    medalGrad: 'from-[#A5B4FC] via-[#5D63E8] to-[#4A50D4]',
-    medalBg: 'from-[#FFFFFF] to-[#EEF0FF]',
-    medalIcon: '#5D63E8',
+    ringStroke: '#3B82F6',
+    medalGrad: 'from-[#A5B4FC] via-[#2563EB] to-[#1D4ED8]',
+    medalBg: 'from-[#FFFFFF] to-[#EFF6FF]',
+    medalIcon: '#2563EB',
     canvasBg1: '#FFFFFF',
     canvasBg2: '#E9EDFF',
-    canvasBorder: '#5D63E8',
+    canvasBorder: '#2563EB',
     canvasInner: '#A5B4FC',
-    canvasPillBg: '#5D63E8',
+    canvasPillBg: '#2563EB',
     canvasPillTx: '#FFFFFF'
   },
   kids: {
@@ -700,12 +700,12 @@ async function renderCertificateToCanvas(overrideData = null) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = tpl.subHex;
-  ctx.font = '800 28px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '800 28px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   const subtitleTxt = t(`بڕوانامەی ڕێزلێنان • ${d.classTitle}`);
   ctx.fillText(subtitleTxt, W / 2, 286);
 
   // 7. Title Badge Pill
-  ctx.font = '900 54px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '900 54px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   const titleW = Math.min(W - 260, Math.max(460, ctx.measureText(d.title).width + 130));
   roundRectPath(ctx, (W - titleW) / 2, 324, titleW, 96, 26);
   ctx.fillStyle = tpl.canvasPillBg;
@@ -715,7 +715,7 @@ async function renderCertificateToCanvas(overrideData = null) {
 
   // 8. Prominent Student Name + Tapered Underline
   ctx.fillStyle = tpl.nameHex;
-  ctx.font = '900 84px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '900 84px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   ctx.fillText(d.name, W / 2, 520);
 
   const lineW = Math.min(820, Math.max(420, ctx.measureText(d.name).width + 120));
@@ -731,7 +731,7 @@ async function renderCertificateToCanvas(overrideData = null) {
 
   // 9. Appreciation Statement (wrapped cleanly)
   ctx.fillStyle = tpl.bodyHex;
-  ctx.font = '700 34px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '700 34px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   const lines = wrapCanvasLines(ctx, d.sentence, W - 320).slice(0, 3);
   lines.forEach((ln, idx) => {
     ctx.fillText(ln, W / 2, 650 + idx * 50);
@@ -744,7 +744,7 @@ async function renderCertificateToCanvas(overrideData = null) {
   if (d.showRank) capItems.push(`${t('پلە:')} ${d.rank}`);
 
   if (capItems.length > 0) {
-    ctx.font = '800 28px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+    ctx.font = '800 28px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
     const gap = 24;
     const widths = capItems.map(txt => ctx.measureText(txt).width + 64);
     const totalW = widths.reduce((a, b) => a + b, 0) + gap * (capItems.length - 1);
@@ -792,18 +792,18 @@ async function renderCertificateToCanvas(overrideData = null) {
 
   ctx.textAlign = isRtl ? 'right' : 'left';
   ctx.fillStyle = tpl.subHex;
-  ctx.font = '700 24px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '700 24px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   ctx.fillText(t('واژۆی مامۆستا'), sigX, 962);
   ctx.fillStyle = tpl.nameHex;
-  ctx.font = '900 34px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '900 34px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   ctx.fillText(d.signature, sigX, 1008);
 
   ctx.textAlign = isRtl ? 'left' : 'right';
   ctx.fillStyle = tpl.subHex;
-  ctx.font = '700 24px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '700 24px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   ctx.fillText(t('ڕێکەوت'), dateX, 962);
   ctx.fillStyle = tpl.nameHex;
-  ctx.font = '900 32px "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif';
+  ctx.font = '900 32px "Noto Sans Arabic", "Inter", Tahoma, sans-serif';
   ctx.fillText(d.date, dateX, 1008);
 
   return { canvas, studentName: d.name };
@@ -992,7 +992,7 @@ function launchCelebrationConfetti() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const palette = ['#FDE68A', '#F59E0B', '#5D63E8', '#E11D48', '#10B981', '#FFFFFF', '#C89236'];
+  const palette = ['#FDE68A', '#F59E0B', '#2563EB', '#E11D48', '#10B981', '#FFFFFF', '#C89236'];
   const particles = Array.from({ length: 110 }, () => ({
     x: Math.random() * canvas.width,
     y: -20 - Math.random() * canvas.height * 0.6,

@@ -16,10 +16,9 @@ const CORE_ASSETS = [
   './assets/js/classroom-tools.js',
   './assets/js/lesson-activities.js',
   './assets/js/star-certificate.js',
-  './assets/js/pwa-init.js',
-  './assets/css/redesign.css',
-  './assets/js/redesign.js',
-  './assets/js/lesson-plan.js'
+  './assets/js/teacher-toolkit.js',
+  './assets/js/saas-modules.js',
+  './assets/js/pwa-init.js'
 ];
 
 self.addEventListener('install', (event) => {

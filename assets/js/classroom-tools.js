@@ -55,6 +55,7 @@ function submitClassModal() {
     saveState();
     closeClassModal();
     refreshActiveClassViews();
+    if (typeof logActivity === 'function') logActivity('class', 'school', 'زیادکردنی پۆلی نوێ', title);
     showToast(`پۆلی «${title}» زیاد کرا`);
   } else {
     const cls = getActiveClass();
@@ -175,6 +176,7 @@ function saveRosterNames() {
 
   saveState();
   refreshActiveClassViews();
+  if (typeof logActivity === 'function') logActivity('student', 'users', 'نوێکردنەوەی لیستی قوتابییان', `${cls.title} (${updatedStudents.length})`);
   showToast(`لیستی ${cls.title} بە ${updatedStudents.length} قوتابی پاشەکەوت کرا`);
 }
 
@@ -327,8 +329,11 @@ function changeStudentPoints(studentId, delta) {
     playTone(360, 0.08, 'sine', 0.09, 0);
   }
   saveState();
+  if (typeof recordRewardHistory === 'function') recordRewardHistory(cls, stu, delta);
+  if (typeof logActivity === 'function') logActivity('points', 'trophy', delta > 0 ? 'پێدانی خاڵ بە قوتابی' : 'کەمکردنەوەی خاڵ', `${stu.name} (${delta > 0 ? '+' : ''}${delta})`);
   updateHeaderClassUI();
   renderPointsGrid();
+  if (typeof renderGamificationSubViews === 'function') renderGamificationSubViews();
   renderHomeDashboard();
 }
 

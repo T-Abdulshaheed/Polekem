@@ -31,7 +31,7 @@ const firebaseConfig = {
 };
 
 const SECTION_COLORS = {
-  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#5D63E8" },
+  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#2563EB" },
   emerald: { bg: "#ECFDF5", text: "#065F46", dot: "#10B981" },
   amber: { bg: "#FFFBEB", text: "#92400E", dot: "#D97706" },
   sienna: { bg: "#FEF2F2", text: "#7E2E22", dot: "#991B1B" },
@@ -548,7 +548,7 @@ if (activationCodeForm) {
 
     activationSubmitBtn.disabled = true;
     activationStatusEl.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
-    activationStatusEl.style.color = "#5D63E8";
+    activationStatusEl.style.color = "#2563EB";
 
     try {
       const codeRef = doc(db, "activationCodes", code);
@@ -676,7 +676,7 @@ if (userAuthForm) {
 
     userAuthSubmitBtn.disabled = true;
     userAuthStatus.textContent = authMode === "signup" ? "خەریکی دروستکردنی هەژمارە..." : "خەریکی چوونەژوورەوەیە...";
-    userAuthStatus.style.color = "#5D63E8";
+    userAuthStatus.style.color = "#2563EB";
 
     try {
       if (authMode === "signup") {
@@ -1167,7 +1167,7 @@ if (feedbackForm) {
     if (feedbackSubmitBtn) feedbackSubmitBtn.disabled = true;
     if (feedbackStatusMsg) {
       feedbackStatusMsg.textContent = "خەریکی ناردنی فیدباکە...";
-      feedbackStatusMsg.style.color = "#5D63E8";
+      feedbackStatusMsg.style.color = "#2563EB";
     }
 
     try {
@@ -1237,7 +1237,7 @@ if (panelActForm) {
     if (panelActBtn) panelActBtn.disabled = true;
     if (panelActStatus) {
       panelActStatus.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
-      panelActStatus.style.color = "#5D63E8";
+      panelActStatus.style.color = "#2563EB";
     }
 
     try {

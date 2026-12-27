@@ -5,12 +5,12 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>پانێڵی بەڕێوەبردن — پۆلەکەم</title>
-  <meta name="theme-color" content="#5D63E8" />
+  <meta name="theme-color" content="#2563EB" />
   <link id="admin-favicon" rel="icon" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./assets/js/tailwind-config.js"></script>
@@ -19,9 +19,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #F4F7FF;
-      color: #202438;
-      font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+      background: #F4F7FB;
+      color: #172B4D;
+      font-family: 'Noto Sans Arabic', 'Inter', Tahoma, Arial, sans-serif;
     }
     .calm-card {
       background: #FFFFFF;
@@ -38,11 +38,11 @@
     }
     .admin-tab-btn:hover:not(.admin-tab-active) {
       background: #F0F3FF;
-      color: #202438;
+      color: #172B4D;
     }
     .admin-tab-active {
-      background: #EEF0FF;
-      color: #5D63E8 !important;
+      background: #EFF6FF;
+      color: #2563EB !important;
       border-color: #D4D9FB;
     }
   </style>
@@ -50,7 +50,7 @@
 <body class="antialiased">
 
   <!-- ==================== ADMIN LOGIN GATE ==================== -->
-  <div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4" style="background: radial-gradient(circle at top right, #EEF2FF 0%, #F4F7FF 60%, #EBF0FF 100%);">
+  <div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4" style="background: radial-gradient(circle at top right, #EEF2FF 0%, #F4F7FB 60%, #EBF0FF 100%);">
     <div class="calm-card rounded-3xl p-7 sm:p-8 max-w-md w-full">
       <div class="text-center mb-6">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-calm-plum to-calm-teal text-white flex items-center justify-center shadow-lg shadow-calm-teal/20 mb-3">
@@ -101,7 +101,7 @@
         </div>
 
         <!-- Tabs -->
-        <nav class="flex flex-wrap items-center gap-1.5 bg-[#F4F7FF] p-1 rounded-2xl border border-[#E4E8FA]">
+        <nav class="flex flex-wrap items-center gap-1.5 bg-[#F4F7FB] p-1 rounded-2xl border border-[#E4E8FA]">
           <button type="button" data-admin-tab="codes" class="admin-tab-btn admin-tab-active smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black">
             کۆدەکان و بەشداربووان
           </button>
@@ -174,7 +174,7 @@
                 + دروستکردنی کۆدی نوێ
               </button>
             </div>
-            <div id="gen-codes-output" class="hidden rounded-2xl bg-[#F4F7FF] border border-[#E4E8FA] p-3 space-y-2">
+            <div id="gen-codes-output" class="hidden rounded-2xl bg-[#F4F7FB] border border-[#E4E8FA] p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-calm-teal">کۆدە نوێیەکان:</span>
                 <button type="button" id="copy-generated-codes-btn" class="text-xs font-black text-calm-teal hover:underline">کۆپیکردنی هەمووی</button>
@@ -332,7 +332,7 @@
 
     // Favicon
     (function () {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="110" fill="#5D63E8"/><text x="50%" y="56%" text-anchor="middle" fill="#FFFFFF" font-size="220" font-family="sans-serif" font-weight="900">پ</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="110" fill="#2563EB"/><text x="50%" y="56%" text-anchor="middle" fill="#FFFFFF" font-size="220" font-family="sans-serif" font-weight="900">پ</text></svg>`;
       const fav = document.getElementById('admin-favicon');
       if (fav) fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     })();
@@ -401,7 +401,7 @@
       const email = document.getElementById("admin-email").value.trim();
       const pw = document.getElementById("admin-password").value;
       loginStatus.textContent = "خەریکی چوونەژوورەوەیە...";
-      loginStatus.style.color = "#5D63E8";
+      loginStatus.style.color = "#2563EB";
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pw);
         if ((cred.user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {

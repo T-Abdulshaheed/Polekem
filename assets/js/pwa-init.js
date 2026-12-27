@@ -142,6 +142,8 @@ document.addEventListener('keydown', e => {
     closeNavDrawer();
     closeLangMenus();
     if (typeof closeBatchCertModal === "function") closeBatchCertModal();
+    if (typeof closeTimetableCellEditor === "function") closeTimetableCellEditor();
+    if (typeof closeStudentProfileModal === "function") closeStudentProfileModal();
     if (!document.getElementById('cert-fullscreen-overlay').classList.contains('hidden')) {
       closeFullscreenCertificate();
     }
@@ -172,6 +174,9 @@ window.onload = function () {
   syncPostsVisibilityForLang(true);
   switchTab(appState.activeTab || 'home');
   translateSubtree(document.body);
+  applyThemeMode(getSavedTheme(), false);
+  if (typeof renderNotificationsCenter === 'function') renderNotificationsCenter();
+  refreshLucideIcons();
   window.dispatchEvent(new Event('pol-app-ready'));
 };
 

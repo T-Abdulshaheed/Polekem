@@ -7,9 +7,9 @@ const DEFAULT_CERT_SENTENCE_MALE = 'وەک ڕێزلێنانێک بۆ زیرەک�
 const DEFAULT_CERT_SENTENCE_FEMALE = 'وەک ڕێزلێنانێک بۆ زیرەکی و بەشداریی چالاکانەی کچە قوتابیی سەرکەوتوومان لە وانەی ئەمڕۆدا';
 
 const WHEEL_COLORS = [
-  '#59449F', '#7C5CC4', '#D9822B', '#614B82',
-  '#2B6CB0', '#0F766E', '#C47B42', '#4F46E5',
-  '#059669', '#9F446E', '#0369A1', '#7E22CE'
+  '#2563EB', '#14B8A6', '#F59E0B', '#102A43',
+  '#0284C7', '#0D9488', '#D97706', '#3B82F6',
+  '#059669', '#4F46E5', '#0369A1', '#1D4ED8'
 ];
 
 const GROUP_THEMES = [
@@ -44,6 +44,121 @@ function createDefaultClass(title = 'پۆلی یەکەم') {
   };
 }
 
+function createDefaultSaasState() {
+  return {
+    homeworks: [],
+    exams: [],
+    rewardsHistory: [],
+    challenges: [],
+    activityLog: []
+  };
+}
+
+function logActivity(type, icon, title, detail = '') {
+  if (!appState.saas) appState.saas = createDefaultSaasState();
+  if (!Array.isArray(appState.saas.activityLog)) appState.saas.activityLog = [];
+  appState.saas.activityLog.unshift({
+    id: 'act_' + Math.random().toString(36).slice(2, 9),
+    type: type || 'info',
+    icon: icon || 'activity',
+    title: String(title || ''),
+    detail: String(detail || ''),
+    timestamp: Date.now()
+  });
+  if (appState.saas.activityLog.length > 40) {
+    appState.saas.activityLog = appState.saas.activityLog.slice(0, 40);
+  }
+}
+
+function refreshLucideIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    try { window.lucide.createIcons(); } catch (e) {}
+  }
+}
+
+const THEME_STORAGE_KEY = 'polakam_theme';
+function getSavedTheme() {
+  try {
+    const t = localStorage.getItem(THEME_STORAGE_KEY);
+    return t === 'dark' ? 'dark' : 'light';
+  } catch (e) { return 'light'; }
+}
+
+function applyThemeMode(theme, persist = true) {
+  const mode = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.classList.toggle('dark', mode === 'dark');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', mode === 'dark' ? '#0B1524' : '#2563EB');
+
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (e) {}
+    if (typeof appState !== 'undefined') {
+      appState.theme = mode;
+    }
+  }
+
+  document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', mode !== 'dark'));
+  document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', mode === 'dark'));
+  const stLight = document.getElementById('settings-theme-light');
+  const stDark = document.getElementById('settings-theme-dark');
+  if (stLight && stDark) {
+    stLight.className = mode === 'light'
+      ? 'smart-btn flex-1 py-2.5 px-4 rounded-xl bg-saas-blue text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm'
+      : 'smart-btn flex-1 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2';
+    stDark.className = mode === 'dark'
+      ? 'smart-btn flex-1 py-2.5 px-4 rounded-xl bg-saas-blue text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm'
+      : 'smart-btn flex-1 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2';
+  }
+
+  // Sync dark mode to arena iframe if loaded
+  const arenaFrame = document.getElementById('arena-iframe');
+  if (arenaFrame && arenaFrame.contentWindow) {
+    try { arenaFrame.contentWindow.postMessage({ type: 'arena-set-theme', theme: mode }, '*'); } catch (e) {}
+  }
+}
+
+function toggleAppTheme() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const next = isDark ? 'light' : 'dark';
+  applyThemeMode(next, true);
+  if (typeof saveState === 'function' && __isStateLoaded) saveState();
+  playUiClick('action');
+}
+
+const SIDEBAR_STORAGE_KEY = 'polakam_sidebar_collapsed';
+function initDesktopSidebarState() {
+  try {
+    const collapsed = localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
+  } catch (e) {}
+}
+
+function toggleDesktopSidebar() {
+  const collapsed = document.body.classList.toggle('sidebar-collapsed');
+  try { localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0'); } catch (e) {}
+  playUiClick('action');
+  if (typeof appState !== 'undefined' && appState.activeTab === 'wheel') {
+    setTimeout(() => { if (typeof resizeAndDrawWheel === 'function') resizeAndDrawWheel(); }, 260);
+  }
+}
+
+function createDefaultToolkitState() {
+  return {
+    plans: [],
+    activePlanId: '',
+    worksheets: [],
+    activeWorksheetId: '',
+    attendance: {},
+    timetable: {
+      daysCount: 5,
+      periodsCount: 6,
+      periodTimes: ['08:00', '08:50', '09:40', '10:35', '11:25', '12:15', '13:05'],
+      cells: {}
+    },
+    progress: {}
+  };
+}
+
 let appState = {
   activeTab: 'home',
   activeClassId: '',
@@ -75,7 +190,10 @@ let appState = {
     sentence: DEFAULT_CERT_SENTENCE_MALE,
     signature: 'مامۆستا عبدالشهید',
     date: new Date().toLocaleDateString('ar-IQ')
-  }
+  },
+  theme: 'light',
+  toolkit: createDefaultToolkitState(),
+  saas: createDefaultSaasState()
 };
 
 let __isStateLoaded = false;
@@ -102,7 +220,16 @@ function loadState() {
           ...appState,
           ...parsed,
           profile: { ...appState.profile, ...(parsed.profile || {}) },
-          cert: { ...appState.cert, ...(parsed.cert || {}) }
+          cert: { ...appState.cert, ...(parsed.cert || {}) },
+          saas: { ...createDefaultSaasState(), ...(parsed.saas || {}) },
+          toolkit: {
+            ...createDefaultToolkitState(),
+            ...(parsed.toolkit || {}),
+            timetable: {
+              ...createDefaultToolkitState().timetable,
+              ...((parsed.toolkit && parsed.toolkit.timetable) || {})
+            }
+          }
         };
       }
     }
@@ -152,6 +279,9 @@ window.__polBridge = {
       profile: JSON.parse(JSON.stringify(appState.profile || {})),
       classes: JSON.parse(JSON.stringify(appState.classes || [])),
       cert: JSON.parse(JSON.stringify(appState.cert || {})),
+      theme: appState.theme || getSavedTheme(),
+      toolkit: JSON.parse(JSON.stringify(appState.toolkit || createDefaultToolkitState())),
+      saas: JSON.parse(JSON.stringify(appState.saas || createDefaultSaasState())),
       ...(arenaRaw ? { arenaRaw } : {})
     };
   },
@@ -167,6 +297,19 @@ window.__polBridge = {
       }
       if (data.cert && typeof data.cert === 'object') {
         appState.cert = { ...appState.cert, ...data.cert };
+      }
+      if (data.saas && typeof data.saas === 'object') {
+        appState.saas = { ...createDefaultSaasState(), ...data.saas };
+      }
+      if (data.toolkit && typeof data.toolkit === 'object') {
+        appState.toolkit = {
+          ...createDefaultToolkitState(),
+          ...data.toolkit,
+          timetable: {
+            ...createDefaultToolkitState().timetable,
+            ...(data.toolkit.timetable || {})
+          }
+        };
       }
       if (data.activeClassId && appState.classes.some(c => c.id === data.activeClassId)) {
         appState.activeClassId = data.activeClassId;
@@ -200,6 +343,8 @@ window.__polBridge = {
       appState.classes = [firstClass];
       appState.activeClassId = firstClass.id;
       appState.sortPointsDesc = false;
+      appState.toolkit = createDefaultToolkitState();
+      appState.saas = createDefaultSaasState();
       saveState();
       refreshActiveClassViews();
     } finally {
@@ -393,3 +538,6 @@ document.getElementById('confirm-modal-yes-btn').addEventListener('click', () =>
   closeConfirmModal();
   if (typeof cb === 'function') cb();
 });
+
+applyThemeMode(getSavedTheme(), false);
+initDesktopSidebarState();

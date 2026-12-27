@@ -26,7 +26,55 @@ function updateHomeWheelCard() {
   if (badge) badge.textContent = `${avail} / ${total}`;
 }
 
+
+let currentHomeSectionFilter = 'inclass';
+
+function setHomeSectionFilter(cat) {
+  currentHomeSectionFilter = cat === 'toolkit' ? 'toolkit' : 'inclass';
+  const btnIn = document.getElementById('home-cat-inclass');
+  const btnTk = document.getElementById('home-cat-toolkit');
+  if (btnIn && btnTk) {
+    const isTk = currentHomeSectionFilter === 'toolkit';
+    btnIn.className = !isTk
+      ? 'smart-btn px-3.5 py-1.5 rounded-xl bg-white text-calm-tealDark shadow-xs font-black text-xs sm:text-sm'
+      : 'smart-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-calm-ink font-extrabold text-xs sm:text-sm';
+    btnTk.className = isTk
+      ? 'smart-btn px-3.5 py-1.5 rounded-xl bg-white text-calm-tealDark shadow-xs font-black text-xs sm:text-sm'
+      : 'smart-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-calm-ink font-extrabold text-xs sm:text-sm';
+  }
+  document.querySelectorAll('[data-home-cat]').forEach(card => {
+    const matches = card.getAttribute('data-home-cat') === currentHomeSectionFilter;
+    // Respect Kurdish-only visibility for posts card
+    if (card.id === 'home-card-posts' && currentAppLang !== 'ckb') {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.toggle('hidden', !matches);
+  });
+}
+
+function renderHomeRecentTools() {
+  const wrap = document.getElementById('home-recent-wrap');
+  const list = document.getElementById('home-recent-list');
+  if (!wrap || !list) return;
+  const rec = Array.isArray(appState.recentTabs) ? appState.recentTabs.filter(t => TAB_TITLES[t]) : [];
+  if (rec.length === 0) {
+    wrap.classList.add('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  list.innerHTML = rec.map(tabKey => `
+    <button type="button" onclick="playUiClick('tab'); switchTab('${escapeHtml(tabKey)}');"
+      class="smart-btn flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-calm-tealSoft/55 hover:bg-calm-tealSoft border border-calm-teal/20 text-calm-tealDark font-black text-xs sm:text-sm transition">
+      <span class="truncate">${escapeHtml(TAB_TITLES[tabKey])}</span>
+      <span class="shrink-0 opacity-70">←</span>
+    </button>
+  `).join('');
+}
+
 function renderHomeDashboard() {
+  renderHomeRecentTools();
+  setHomeSectionFilter(currentHomeSectionFilter);
   if (!appState || !Array.isArray(appState.classes) || appState.classes.length === 0) return;
   const cls = getActiveClass();
   const prof = appState.profile || {};

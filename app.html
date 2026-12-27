@@ -234,7 +234,7 @@
         </div>
 
         <!-- Mini Running Timer Indicator -->
-        <button id="header-mini-timer" onclick="playUiClick('tab'); switchTab('timer');" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm hover:bg-amber-100 smart-btn shadow-xs">
+        <button id="header-mini-timer" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('timer');" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm hover:bg-amber-100 smart-btn shadow-xs">
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
           <span id="header-mini-timer-text" dir="ltr">00:00</span>
         </button>
@@ -388,19 +388,34 @@
             </div>
           </div>
 
-          <!-- PART 2: LIVE SUMMARY GRID OF ALL 9 SECTIONS -->
+          <!-- QUICK ACCESS: LAST 3 USED TOOLS -->
+          <div id="home-recent-wrap" class="hidden calm-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm sm:text-base font-black text-calm-ink">⚡ دەستگەیشتنی خێرا (دوایین ئامرازەکان)</h3>
+              <span class="text-[11px] font-bold text-calm-muted">بەپێی دوایین بەکارهێنانت</span>
+            </div>
+            <div id="home-recent-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- PART 2: ORGANIZED SECTIONS GRID (IN-CLASS vs TEACHER TOOLS) -->
           <div class="calm-card rounded-3xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
-              <div>
-                <h3 class="text-base sm:text-lg font-black text-calm-ink">پوختەی خێرای هەموو بەشەکان</h3>
-                <p class="text-xs text-calm-muted font-semibold">کلیک لە هەر کارتێک بکە بۆ کردنەوەی ڕاستەوخۆی بەشەکە</p>
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3.5 border-b border-slate-100">
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                <button type="button" id="home-cat-inclass" onclick="playUiClick('action'); setHomeSectionFilter('inclass');"
+                  class="smart-btn px-3.5 py-1.5 rounded-xl bg-white text-calm-tealDark shadow-xs font-black text-xs sm:text-sm">
+                  لە ناو وانەدا
+                </button>
+                <button type="button" id="home-cat-toolkit" onclick="playUiClick('action'); setHomeSectionFilter('toolkit');"
+                  class="smart-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-calm-ink font-extrabold text-xs sm:text-sm">
+                  ئامرازەکانی مامۆستا و ڕێزلێنان
+                </button>
               </div>
               <span id="home-active-class-chip" data-no-i18n="1" class="px-3 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs"></span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <!-- Card 1: Roster -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('roster');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('roster');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
@@ -415,7 +430,7 @@
               </button>
 
               <!-- Card 2: Spin Wheel -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('wheel');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('wheel');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
@@ -430,7 +445,7 @@
               </button>
 
               <!-- Card 3: Student Points -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('points');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('points');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
@@ -445,7 +460,7 @@
               </button>
 
               <!-- Card 4: Groups -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('groups');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('groups');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -475,7 +490,7 @@
               </button>
 
               <!-- Card 6: Noise Meter -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('noise');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('noise');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
@@ -490,7 +505,7 @@
               </button>
 
               <!-- Card 7: Competition Arena -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('arena');"
+              <button type="button" data-home-cat="inclass" onclick="playUiClick('tab'); switchTab('arena');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a4 4 0 01-4 4M7 7H5a2 2 0 00-2 2v1a4 4 0 004 4"/></svg>
@@ -505,7 +520,7 @@
               </button>
 
               <!-- Card 8: Star Certificate -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('star');"
+              <button type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('star');"
                 class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-beige text-calm-sienna border border-calm-gold/30 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
@@ -520,7 +535,7 @@
               </button>
 
               <!-- Card 9: Daily Posts (Kurdish only) -->
-              <button id="home-card-posts" type="button" onclick="playUiClick('tab'); switchTab('posts');"
+              <button id="home-card-posts" type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('posts');"
                 class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
@@ -534,7 +549,7 @@
               </button>
 
               <!-- Card 10: Feedback -->
-              <button id="home-card-feedback" type="button" onclick="playUiClick('tab'); switchTab('feedback');"
+              <button id="home-card-feedback" type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('feedback');"
                 class="smart-btn text-start rounded-2xl border border-[#E4E8FA] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
                 <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
@@ -545,6 +560,20 @@
                     <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-teal text-[11px] font-black shrink-0">پێشنیار</span>
                   </div>
                   <div class="text-xs font-semibold text-calm-muted mt-1 truncate">ناردنی پێشنیار یان ڕاپۆرتکردنی ناڕێکی</div>
+                </div>
+              </button>
+              <!-- Card 11: Teacher Tools Hub -->
+              <button type="button" data-home-cat="toolkit" onclick="playUiClick('tab'); switchTab('teacher-tools');"
+                class="hidden smart-btn text-start rounded-2xl border border-calm-teal/30 bg-calm-tealSoft/40 hover:bg-white hover:border-calm-teal hover:shadow-md p-4 flex items-start gap-3 transition">
+                <div class="w-11 h-11 rounded-2xl bg-calm-teal text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-black text-sm sm:text-base text-calm-ink">ئامرازەکانی مامۆستا</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-calm-teal text-white text-[11px] font-black shrink-0">نوێ</span>
+                  </div>
+                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">پلانی وانە • لاپەڕەی کار • ئامادەبوون</div>
                 </div>
               </button>
             </div>
@@ -920,20 +949,53 @@
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 h-full min-h-0">
           <!-- Customization Control Form -->
           <div class="xl:col-span-5 calm-card rounded-3xl p-4 sm:p-5 overflow-y-auto space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
               <div>
                 <h2 class="text-lg sm:text-xl font-black text-calm-ink">ڕێکخستنی بڕوانامەی ئەستێرەی وانە</h2>
                 <p class="text-xs text-calm-muted font-semibold">لەگەڵ هەر دەستکارییەک بڕوانامەکە ڕاستەوخۆ نوێ دەبێتەوە</p>
               </div>
-              <button onclick="playUiClick('action'); autoPickTopStudentForCert();" class="smart-btn shrink-0 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-200">
-                ★ بەرزترین خاڵ
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="playUiClick('action'); autoPickTopStudentForCert();" class="smart-btn text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-200">
+                  ★ بەرزترین خاڵ
+                </button>
+                <button type="button" onclick="playUiClick('action'); openBatchCertModal();" class="smart-btn text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-calm-tealSoft text-calm-tealDark hover:opacity-90 border border-calm-teal/20">
+                  🏆 بڕوانامەی کۆمەڵ
+                </button>
+              </div>
             </div>
 
+            <!-- 1. Template Picker (4 Modern Templates) -->
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">شێوازی قاڵب (Template)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <button type="button" data-cert-tpl="classic" onclick="playUiClick('action'); setCertTemplate('classic');"
+                  class="cert-tpl-btn smart-btn px-2 py-2 rounded-xl border-2 border-calm-sienna bg-[#FCF7EC] text-[#5C1F16] text-xs font-black flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-gradient-to-br from-[#FDE68A] to-[#7E2E22] inline-block"></span>
+                  <span>کلاسیکی ئاڵتوونی</span>
+                </button>
+                <button type="button" data-cert-tpl="modern" onclick="playUiClick('action'); setCertTemplate('modern');"
+                  class="cert-tpl-btn smart-btn px-2 py-2 rounded-xl border-2 border-slate-200 bg-[#EEF0FF] text-[#202438] text-xs font-black flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-gradient-to-br from-[#5D63E8] to-[#7E84F7] inline-block"></span>
+                  <span>مۆدێرنی مۆر</span>
+                </button>
+                <button type="button" data-cert-tpl="kids" onclick="playUiClick('action'); setCertTemplate('kids');"
+                  class="cert-tpl-btn smart-btn px-2 py-2 rounded-xl border-2 border-slate-200 bg-sky-50 text-sky-900 text-xs font-black flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-gradient-to-br from-sky-400 via-amber-400 to-emerald-400 inline-block"></span>
+                  <span>ئەستێرە و منداڵان</span>
+                </button>
+                <button type="button" data-cert-tpl="formal" onclick="playUiClick('action'); setCertTemplate('formal');"
+                  class="cert-tpl-btn smart-btn px-2 py-2 rounded-xl border-2 border-slate-200 bg-slate-100 text-slate-900 text-xs font-black flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-gradient-to-br from-slate-800 to-[#C89236] inline-block"></span>
+                  <span>فەرمیی سادە</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Student & Gender -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">هەڵبژاردنی قوتابی</label>
-                <select id="cert-student-select" onchange="onCertStudentSelectChange(this.value);" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white outline-none focus:border-calm-sienna"></select>
+                <select id="cert-student-select" onchange="onCertStudentSelectChange(this.value);" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white outline-none focus:border-calm-teal"></select>
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">ڕەگەز (بۆ گۆڕینی دەستەواژە)</label>
@@ -946,74 +1008,114 @@
 
             <div>
               <label class="block text-xs font-extrabold text-slate-700 mb-1">ناوی قوتابی</label>
-              <input id="cert-name-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold outline-none focus:border-calm-sienna" />
+              <input id="cert-name-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold outline-none focus:border-calm-teal" />
             </div>
 
+            <!-- 3. Stats & Toggle Capsules -->
             <div class="grid grid-cols-3 gap-2">
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">خاڵەکان</label>
-                <input id="cert-points-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+                <input id="cert-points-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">بەشدارییەکان</label>
-                <input id="cert-part-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+                <input id="cert-part-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">پلە / ڕیزبەندی</label>
-                <input id="cert-rank-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+                <input id="cert-rank-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
               </div>
             </div>
 
-            <!-- Toggle Metric Capsules -->
-            <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/80 text-xs font-extrabold">
+            <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80 text-xs font-extrabold">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="cert-show-points" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-sienna w-4 h-4" />
+                <input id="cert-show-points" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-teal w-4 h-4" />
                 <span>کەپسوولی خاڵ</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="cert-show-part" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-sienna w-4 h-4" />
+                <input id="cert-show-part" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-teal w-4 h-4" />
                 <span>کەپسوولی بەشداری</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="cert-show-rank" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-sienna w-4 h-4" />
+                <input id="cert-show-rank" type="checkbox" checked onchange="renderStarCertificatePreview();" class="accent-calm-teal w-4 h-4" />
                 <span>کەپسوولی پلە</span>
               </label>
             </div>
 
+            <!-- 4. Ready-Made Appreciation Presets -->
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">دەستەواژەی ئامادەکراو (بە یەک کلیک)</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-cert-preset="excellence" onclick="playUiClick('action'); applyCertPreset('excellence');" class="cert-preset-btn smart-btn px-2.5 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark text-xs font-extrabold border border-calm-teal/20">★ زیرەکی</button>
+                <button type="button" data-cert-preset="behavior" onclick="playUiClick('action'); applyCertPreset('behavior');" class="cert-preset-btn smart-btn px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">🌿 باشترین ڕەفتار</button>
+                <button type="button" data-cert-preset="participation" onclick="playUiClick('action'); applyCertPreset('participation');" class="cert-preset-btn smart-btn px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">✋ بەشداریی چالاک</button>
+                <button type="button" data-cert-preset="competition" onclick="playUiClick('action'); applyCertPreset('competition');" class="cert-preset-btn smart-btn px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">🏆 براوەی پێشبڕکێ</button>
+                <button type="button" data-cert-preset="homework" onclick="playUiClick('action'); applyCertPreset('homework');" class="cert-preset-btn smart-btn px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">📘 ئەرکی ماڵەوە</button>
+              </div>
+            </div>
+
             <div>
               <label class="block text-xs font-extrabold text-slate-700 mb-1">ناونیشانی بڕوانامە</label>
-              <input id="cert-title-input" type="text" value="ئەستێرەی وانە" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold outline-none focus:border-calm-sienna" />
+              <input id="cert-title-input" type="text" value="ئەستێرەی وانە" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold outline-none focus:border-calm-teal" />
             </div>
 
             <div>
               <label class="block text-xs font-extrabold text-slate-700 mb-1">دەستەواژەی ڕێزلێنان</label>
-              <input id="cert-sentence-input" type="text" value="وەک ڕێزلێنانێک بۆ زیرەکی و بەشداریی چالاکانەی کوڕە قوتابیی سەرکەوتوومان لە وانەی ئەمڕۆدا" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+              <input id="cert-sentence-input" type="text" value="وەک ڕێزلێنانێک بۆ زیرەکی و بەشداریی چالاکانەی کوڕە قوتابیی سەرکەوتوومان لە وانەی ئەمڕۆدا" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">واژۆی مامۆستا</label>
-                <input id="cert-sig-input" type="text" value="مامۆستا عبدالشهید" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+                <input id="cert-sig-input" type="text" value="مامۆستا عبدالشهید" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">ڕێکەوت</label>
-                <input id="cert-date-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
+                <input id="cert-date-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-teal" />
               </div>
             </div>
 
-            <!-- Present & Print Actions -->
-            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button onclick="openFullscreenCertificate();" class="smart-btn flex-1 px-4 py-3 rounded-xl bg-gradient-to-l from-calm-sienna to-calm-siennaDark hover:opacity-95 text-white font-black text-sm sm:text-base shadow-md shadow-calm-sienna/25">
-                نمایش لە شاشەی تەواو
-              </button>
-              <button onclick="printCertificate();" class="smart-btn px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm sm:text-base">
-                چاپکردن
-              </button>
+            <!-- 5. School Logo Upload -->
+            <div class="flex items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="cert-logo-thumb" alt="لۆگۆی قوتابخانە" class="hidden w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-calm-ink">لۆگۆی قوتابخانە</div>
+                  <div class="text-[11px] font-semibold text-calm-muted truncate">لەسەر هەموو بڕوانامەکان دەردەکەوێت</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="smart-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-calm-tealSoft border border-slate-200 text-calm-tealDark text-xs font-black">
+                  <span>بەرزکردنەوە</span>
+                  <input id="cert-logo-input" type="file" accept="image/*" onchange="handleCertLogoUpload(event);" class="hidden" />
+                </label>
+                <button id="cert-logo-remove-btn" type="button" onclick="playUiClick('warn'); removeCertLogo();" class="hidden smart-btn px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-black" title="لابردنی لۆگۆ">✕</button>
+              </div>
+            </div>
+
+            <!-- Present, Print & High-Res Image Download Actions -->
+            <div class="pt-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openFullscreenCertificate();" class="smart-btn flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm shadow-md shadow-calm-teal/25">
+                  نمایش لە شاشەی تەواو
+                </button>
+                <button type="button" onclick="printCertificate();" class="smart-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm">
+                  چاپکردن
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="playUiClick('success'); downloadCertificateImage('png');" class="smart-btn px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-xs">
+                  ⬇ داگرتن وەک وێنە (PNG)
+                </button>
+                <button type="button" onclick="playUiClick('success'); downloadCertificateImage('jpeg');" class="smart-btn px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow-xs">
+                  ⬇ داگرتن وەک JPG
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- Modern Live Certificate Preview -->
-          <div class="xl:col-span-7 calm-card rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center overflow-y-auto bg-gradient-to-br from-stone-100/80 via-white to-amber-50/40">
+          <div class="xl:col-span-7 calm-card rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center overflow-y-auto bg-gradient-to-br from-slate-100/70 via-white to-[#EEF0FF]/45">
             <div id="cert-live-preview" class="w-full max-w-3xl"></div>
           </div>
         </div>
@@ -1230,6 +1332,86 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== 12. TEACHER TOOLS HUB PANEL ==================== -->
+      <section id="panel-teacher-tools" class="tab-panel">
+        <div class="max-w-5xl w-full mx-auto space-y-5 pb-4">
+          <div class="calm-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-md shadow-calm-teal/20 shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-calm-tealSoft text-calm-tealDark text-[11px] font-black mb-1">جانتای ئامادەکاریی مامۆستا</span>
+                <h2 class="text-xl sm:text-2xl font-black text-calm-ink">ئامرازەکانی مامۆستا</h2>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted mt-0.5">هەموو ئامرازەکانی ئامادەکاریی پێش وانە لە یەک شوێنی ڕێکخراودا — دوور لە قەرەباڵغیی ناو پۆل</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Tool 1: Lesson Plans -->
+            <button type="button" onclick="playUiClick('action'); showToast('بەم زووانە لە وەشانی داهاتوودا زیاد دەکرێت ✨');"
+              class="smart-btn calm-card text-start rounded-3xl p-5 sm:p-6 hover:border-calm-teal/50 hover:shadow-md transition flex items-start gap-4">
+              <div class="w-13 h-13 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-black text-calm-ink">پلانی وانە (ڕۆژانە، هەفتانە، ساڵانە)</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بەم زووانە</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted leading-relaxed">دیزاینکردنی خێرای پلانی ڕۆژانە، هەفتانە و ساڵانە بە قاڵبی ئامادە بۆ چاپی A4.</p>
+              </div>
+            </button>
+
+            <!-- Tool 2: Worksheet Designer -->
+            <button type="button" onclick="playUiClick('action'); showToast('بەم زووانە لە وەشانی داهاتوودا زیاد دەکرێت ✨');"
+              class="smart-btn calm-card text-start rounded-3xl p-5 sm:p-6 hover:border-calm-teal/50 hover:shadow-md transition flex items-start gap-4">
+              <div class="w-13 h-13 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-black text-calm-ink">دیزاینەری لاپەڕەی کار (Worksheet)</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بەم زووانە</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted leading-relaxed">دروستکردنی لاپەڕەی کار و ڕاهێنانی پۆل بە شێوازی سەردەمی و ئامادە بۆ چاپکردن.</p>
+              </div>
+            </button>
+
+            <!-- Tool 3: Attendance & Homework -->
+            <button type="button" onclick="playUiClick('action'); showToast('بەم زووانە لە وەشانی داهاتوودا زیاد دەکرێت ✨');"
+              class="smart-btn calm-card text-start rounded-3xl p-5 sm:p-6 hover:border-calm-teal/50 hover:shadow-md transition flex items-start gap-4">
+              <div class="w-13 h-13 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-black text-calm-ink">تۆماری ئامادەبوون و ئەرکی ماڵەوە</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بەم زووانە</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted leading-relaxed">تۆمارکردنی خێرای ئامادەنەبوون و ئەرکی ماڵەوە لەسەر هەمان لیستی قوتابییانی پۆل.</p>
+              </div>
+            </button>
+
+            <!-- Tool 4: Timetable & Lesson Notes -->
+            <button type="button" onclick="playUiClick('action'); showToast('بەم زووانە لە وەشانی داهاتوودا زیاد دەکرێت ✨');"
+              class="smart-btn calm-card text-start rounded-3xl p-5 sm:p-6 hover:border-calm-teal/50 hover:shadow-md transition flex items-start gap-4">
+              <div class="w-13 h-13 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-black text-calm-ink">خشتەی هەفتانە و تێبینیی پۆل</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black shrink-0">بەم زووانە</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted leading-relaxed">ڕێکخستنی خشتەی وانەکان و تۆمارکردنی شوێنی گەیشتنی هەر پۆلێک لە مەنهەجدا.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Mobile Bottom Navigation Bar (Visible only on phones < 768px) -->
@@ -1293,8 +1475,8 @@
       </button>
     </div>
 
-    <!-- Drawer Grouped Navigation Sections -->
-    <nav class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-5">
+    <!-- Drawer Grouped Navigation Sections (3 Collapsible Groups: In-Class / Awards / Teacher Toolkit) -->
+    <nav class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-4">
       <!-- Activation Section Button (Visible for Unactivated Accounts) -->
       <div id="nav-activate-wrap" class="hidden">
         <button id="nav-activate-btn" data-tab="activate" onclick="playUiClick('tab'); switchTab('activate'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-black bg-amber-50 text-amber-900 border border-amber-200">
@@ -1311,13 +1493,20 @@
         </button>
       </div>
 
-      <!-- Group 1: Classroom Management -->
+      <!-- Group 1: In-Class Tools (Expanded by default) -->
       <div>
-        <div class="px-3 mb-1.5 text-[11px] font-black text-calm-muted tracking-wide">بەڕێوەبردنی پۆل</div>
-        <div class="space-y-1">
+        <button type="button" onclick="toggleNavGroup('inclass');" class="w-full flex items-center justify-between px-3 py-1 mb-1 text-[11px] font-black text-calm-muted hover:text-calm-ink tracking-wide">
+          <span>لە ناو وانەدا</span>
+          <svg id="nav-chev-inclass" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="nav-group-inclass" class="space-y-1">
           <button data-tab="roster" onclick="playUiClick('tab'); switchTab('roster'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
             <span>لیستی قوتابییان</span>
+          </button>
+          <button data-tab="wheel" onclick="playUiClick('tab'); switchTab('wheel'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
+            <span>چەرخی هەڵبژاردن</span>
           </button>
           <button data-tab="points" onclick="playUiClick('tab'); switchTab('points'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
@@ -1326,17 +1515,6 @@
           <button data-tab="groups" onclick="playUiClick('tab'); switchTab('groups'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>گرووپەکان</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Group 2: In-Lesson Activities -->
-      <div>
-        <div class="px-3 mb-1.5 text-[11px] font-black text-calm-muted tracking-wide">چالاکییەکانی ناو وانە</div>
-        <div class="space-y-1">
-          <button data-tab="wheel" onclick="playUiClick('tab'); switchTab('wheel'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
-            <span>چەرخی هەڵبژاردن</span>
           </button>
           <button data-tab="timer" onclick="playUiClick('tab'); switchTab('timer'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1353,10 +1531,13 @@
         </div>
       </div>
 
-      <!-- Group 3: Recognition, Publishing & Feedback -->
+      <!-- Group 2: Recognition & Contact (Expanded by default) -->
       <div>
-        <div class="px-3 mb-1.5 text-[11px] font-black text-calm-muted tracking-wide">ڕێزلێنان و پەیوەندی</div>
-        <div class="space-y-1">
+        <button type="button" onclick="toggleNavGroup('awards');" class="w-full flex items-center justify-between px-3 py-1 mb-1 text-[11px] font-black text-calm-muted hover:text-calm-ink tracking-wide">
+          <span>ڕێزلێنان و پەیوەندی</span>
+          <svg id="nav-chev-awards" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="nav-group-awards" class="space-y-1">
           <button data-tab="star" onclick="playUiClick('tab'); switchTab('star'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
             <span>ئەستێرەی وانە</span>
@@ -1368,6 +1549,20 @@
           <button data-tab="feedback" onclick="playUiClick('tab'); switchTab('feedback'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
             <span>فیدباک</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Group 3: Teacher's Toolkit (Collapsed by default to keep sidebar uncluttered) -->
+      <div class="pt-1 border-t border-[#E4E8FA]">
+        <button type="button" onclick="toggleNavGroup('toolkit');" class="w-full flex items-center justify-between px-3 py-1.5 mb-1 text-[11px] font-black text-calm-teal hover:text-calm-tealDark tracking-wide">
+          <span>جانتای مامۆستا</span>
+          <svg id="nav-chev-toolkit" class="w-3.5 h-3.5 -rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="nav-group-toolkit" class="hidden space-y-1">
+          <button data-tab="teacher-tools" onclick="playUiClick('tab'); switchTab('teacher-tools'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>ئامرازەکانی مامۆستا</span>
           </button>
         </div>
       </div>
@@ -1444,6 +1639,46 @@
     <!-- Edge-to-Edge Full-Height Certificate Stage -->
     <div id="cert-fullscreen-stage" class="relative z-10 flex-1 min-h-0 w-full flex items-stretch justify-stretch"></div>
   </div>
+
+  <!-- ==================== BATCH CERTIFICATES MODAL (TOP 3 / WINNING GROUP) ==================== -->
+  <div id="cert-batch-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col border border-slate-200 animate-pop overflow-hidden">
+      <div class="shrink-0 px-5 py-4 border-b border-slate-100 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-calm-ink">بڕوانامەی کۆمەڵ (Batch Certificates)</h3>
+          <p class="text-xs font-semibold text-calm-muted mt-0.5">بە یەک کلیک بڕوانامە بۆ سێ پێشەنگەکەی پۆل یان هەموو ئەندامانی گرووپی براوە دروست بکە</p>
+        </div>
+        <button type="button" onclick="playUiClick('action'); closeBatchCertModal();" class="smart-btn w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="shrink-0 px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="batch-mode-top3" onclick="playUiClick('action'); setBatchCertMode('top3');" class="smart-btn px-4 py-2 rounded-xl bg-calm-teal text-white font-black text-xs sm:text-sm">
+            🥇 سێ پێشەنگەکەی پۆل
+          </button>
+          <button type="button" id="batch-mode-group" onclick="playUiClick('action'); setBatchCertMode('group');" class="smart-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
+            👥 گرووپی براوە
+          </button>
+          <select id="batch-group-select" onchange="renderBatchCertPreview();" class="hidden rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-black text-calm-tealDark outline-none"></select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="playUiClick('success'); downloadAllBatchCertificates();" class="smart-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-xs">
+            ⬇ داگرتنی هەموویان (PNG)
+          </button>
+          <button type="button" onclick="playUiClick('action'); printBatchCertificates();" class="smart-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs sm:text-sm shadow-xs">
+            چاپکردنی هەموویان
+          </button>
+        </div>
+      </div>
+
+      <div id="batch-cert-list" class="flex-1 min-h-0 overflow-y-auto p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50/60"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Stage for Multi-Page Batch Certificates -->
+  <div id="cert-batch-print-area" class="hidden"></div>
+
 
   <!-- ==================== TEACHER PROFILE MODAL ==================== -->
   <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">

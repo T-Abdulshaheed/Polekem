@@ -60,6 +60,9 @@ let appState = {
   classes: [],
   cert: {
     studentId: '',
+    template: 'classic',
+    presetKey: 'excellence',
+    schoolLogo: '',
     gender: 'male',
     name: '',
     points: '0',

@@ -421,3 +421,82 @@ html[dir="ltr"] .cert-footer-date {
     padding: 0.625rem 0.625rem 0.75rem;
   }
 }
+
+/* ==================== CERTIFICATE TEMPLATE THEMES (4 STYLES) ==================== */
+/* Template 2: Modern Indigo-Blue (#5D63E8) */
+.modern-cert-outer.tpl-modern {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F7FF 55%, #E7ECFF 100%);
+  border-color: #5D63E8;
+  box-shadow: 0 24px 55px -16px rgba(93, 99, 232, 0.28), 0 4px 16px rgba(93, 99, 232, 0.08);
+}
+.modern-cert-outer.tpl-modern .modern-cert-inner {
+  border-color: rgba(93, 99, 232, 0.35);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(238, 240, 255, 0.55) 100%);
+}
+.modern-cert-outer.tpl-modern .cert-bracket { border-color: #5D63E8; }
+.modern-cert-outer.tpl-modern .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #7E84F7 18%, #5D63E8 50%, #7E84F7 82%, transparent 100%);
+}
+
+/* Template 3: Playful Kids Stars */
+.modern-cert-outer.tpl-kids {
+  background: linear-gradient(145deg, #F0F9FF 0%, #FEFCE8 50%, #ECFDF5 100%);
+  border-color: #0284C7;
+  border-width: 3px;
+  box-shadow: 0 24px 55px -16px rgba(2, 132, 199, 0.25);
+}
+.modern-cert-outer.tpl-kids .modern-cert-inner {
+  border-color: rgba(245, 158, 11, 0.55);
+  border-style: dashed;
+  border-width: 2px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.6) 100%);
+}
+.modern-cert-outer.tpl-kids .cert-bracket { border-color: #F59E0B; }
+.modern-cert-outer.tpl-kids .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #10B981 20%, #0284C7 50%, #F59E0B 80%, transparent 100%);
+}
+
+/* Template 4: Formal Navy & Champagne Gold */
+.modern-cert-outer.tpl-formal {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+  border-color: #1E293B;
+  box-shadow: 0 24px 55px -16px rgba(15, 23, 42, 0.25);
+}
+.modern-cert-outer.tpl-formal .modern-cert-inner {
+  border-color: rgba(200, 146, 54, 0.75);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+.modern-cert-outer.tpl-formal .cert-bracket { border-color: #1E293B; }
+.modern-cert-outer.tpl-formal .cert-name-underline {
+  background: linear-gradient(90deg, transparent 0%, #C89236 22%, #1E293B 50%, #C89236 78%, transparent 100%);
+}
+
+@media print {
+  /* Batch Certificates Multi-Page Print Mode */
+  body.printing-batch-certs #cert-fullscreen-overlay,
+  body.printing-batch-certs #cert-batch-modal {
+    display: none !important;
+  }
+  body.printing-batch-certs #cert-batch-print-area {
+    display: block !important;
+    width: 100% !important;
+  }
+  body.printing-batch-certs .batch-print-page {
+    width: 100% !important;
+    height: 190mm !important;
+    max-height: 190mm !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  body.printing-batch-certs .batch-print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.printing-batch-certs #cert-batch-print-area * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

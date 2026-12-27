@@ -141,6 +141,7 @@ document.addEventListener('keydown', e => {
     closeAuthModal();
     closeNavDrawer();
     closeLangMenus();
+    if (typeof closeBatchCertModal === "function") closeBatchCertModal();
     if (!document.getElementById('cert-fullscreen-overlay').classList.contains('hidden')) {
       closeFullscreenCertificate();
     }

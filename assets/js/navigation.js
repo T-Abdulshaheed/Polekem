@@ -13,8 +13,18 @@ const TAB_TITLES = {
   posts: 'پۆستە ڕۆژانەکان',
   arena: 'مەیدانی پێشبڕکێ',
   feedback: 'فیدباک',
-  activate: 'چالاککردن'
+  activate: 'چالاککردن',
+  'teacher-tools': 'ئامرازەکانی مامۆستا'
 };
+
+
+function toggleNavGroup(groupKey) {
+  const grp = document.getElementById('nav-group-' + groupKey);
+  const chev = document.getElementById('nav-chev-' + groupKey);
+  if (!grp) return;
+  const isHidden = grp.classList.toggle('hidden');
+  if (chev) chev.classList.toggle('-rotate-90', isHidden);
+}
 
 function openNavDrawer() {
   const backdrop = document.getElementById('nav-drawer-backdrop');
@@ -85,6 +95,10 @@ function switchTab(tabName) {
     tabName = 'activate';
   }
   appState.activeTab = tabName;
+  if (!['home', 'activate'].includes(tabName)) {
+    const rec = Array.isArray(appState.recentTabs) ? appState.recentTabs : [];
+    appState.recentTabs = [tabName, ...rec.filter(x => x !== tabName)].slice(0, 3);
+  }
   saveState();
 
   const headerTitle = document.getElementById('header-active-title');

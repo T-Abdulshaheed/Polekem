@@ -149,10 +149,10 @@ header .tabs:first-of-type .btn.on{
 .btn.no:hover{background:#FFE4E6}
 .btn.sm{
   padding:0;
-  width:34px;
-  height:34px;
+  width:40px;
+  height:40px;
   border-radius:11px;
-  font-size:18px;
+  font-size:19px;
   font-weight:900;
   display:inline-flex;
   align-items:center;
@@ -269,12 +269,12 @@ main{
 .ww canvas{width:100%;height:100%;display:block;cursor:pointer;border-radius:50%}
 .ptr{
   position:absolute;
-  top:-8px;
+  top:-10px;
   left:50%;
   transform:translateX(-50%);
-  border-left:16px solid transparent;
-  border-right:16px solid transparent;
-  border-top:36px solid var(--sienna);
+  border-left:13px solid transparent;
+  border-right:13px solid transparent;
+  border-top:24px solid var(--sienna);
   z-index:3;
   filter:drop-shadow(0 3px 5px rgba(22,37,43,0.35));
 }
@@ -283,14 +283,20 @@ main{
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:21%;
+  width:clamp(80px,24%,118px);
   aspect-ratio:1;
   border-radius:50%;
   border:4px solid var(--teal);
   background:radial-gradient(circle at 35% 30%,#FFFFFF,#FCF7EC 70%,#F3E6CC 100%);
   color:var(--teal-dark);
   font-weight:900;
-  font-size:clamp(14px,2vw,26px);
+  font-size:clamp(11px,1.7vw,22px);
+  line-height:1.1;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
   cursor:pointer;
   z-index:2;
   box-shadow:0 6px 20px rgba(22,37,43,0.22);
@@ -298,6 +304,27 @@ main{
 }
 .hub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.05)}
 .hub:disabled{filter:grayscale(.6);opacity:.7;cursor:not-allowed}
+
+@media (max-width:640px){
+  body{overflow-y:auto;overflow-x:hidden;height:auto;min-height:100%}
+  #app{height:auto;min-height:100vh;padding:8px;gap:10px}
+  header{padding:10px;gap:8px}
+  header .tabs:first-of-type{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:4px}
+  header .tabs:first-of-type .btn{flex:1;padding:8px 6px;font-size:12px;white-space:nowrap;text-align:center}
+  header .tabs:last-of-type{width:100%;flex-wrap:nowrap}
+  header .tabs:last-of-type .btn{flex:1;padding:8px 8px;font-size:12.5px;white-space:nowrap}
+  .mid{padding:12px 10px}
+  .wa{min-height:290px}
+  .mid .row{width:100%;gap:6px}
+  .mid .row .btn{font-size:13px;padding:9px 12px}
+  #sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:8px;padding:10px;overflow-x:visible;justify-content:stretch}
+  .g{min-width:0;max-width:none;padding:9px 6px}
+  .g .av{font-size:20px;display:block}
+  .g .nm{font-size:11.5px;margin-inline-start:0;display:block;margin-top:2px;line-height:1.25}
+  .g .sc{font-size:24px;margin-top:3px}
+  .g .row{gap:6px;flex-wrap:nowrap}
+  .btn.sm{width:38px;height:38px}
+}
 
 /* Numbers & Domains Grid */
 .nb,.gbd{flex:1;min-height:0;width:100%;display:grid;gap:12px}
@@ -716,6 +743,7 @@ const DT=[
 [') — السؤال • الإجابة • الدرجة • زمن خاص • المجموعة',') — Question • Answer • Points • Custom time • Group',') — پرسیار • وەڵام • نمرە • کاتی تایبەت • گروپ'],['+ سؤال','+ Question','+ پرسیار'],['🗑 حذف كل الأسئلة','🗑 Delete all questions','🗑 سڕینەوەی هەموو پرسیارەکان'],
 ['🗑 حذف كل أسئلة هذا المجال','🗑 Delete all questions of this domain','🗑 سڕینەوەی هەموو پرسیارەکانی ئەم بوارە'],['⬇ تصدير JSON','⬇ Export JSON','⬇ دەرهێنانی JSON'],['⬆ استيراد JSON','⬆ Import JSON','⬆ هێنانی JSON'],['إضافة','Add','زیادکردن'],
 ['إعادة تعيين المسابقة','Reset contest','ڕێکخستنەوەی پێشبڕکێ'],['ضبط المصنع','Factory reset','گەڕاندنەوە بۆ ڕێکخستنی کارگە'],['حفظ وإغلاق','Save & close','پاشەکەوتکردن و داخستن'],['نعم','Yes','بەڵێ'],['إلغاء','Cancel','هەڵوەشاندنەوە'],
+['المجموعة الأولى','Group 1','گروپی یەکەم'],['المجموعة الثانية','Group 2','گروپی دووەم'],['المجموعة الثالثة','Group 3','گروپی سێیەم'],['المجموعة الرابعة','Group 4','گروپی چوارەم'],['المجموعة الخامسة','Group 5','گروپی پێنجەم'],['المجموعة السادسة','Group 6','گروپی شەشەم'],['المجموعة السابعة','Group 7','گروپی حەوتەم'],['المجموعة الثامنة','Group 8','گروپی هەشتەم'],
 ['➕ إضافة إلى الموجود','➕ Add to existing','➕ زیادکردن بۆ ئەوەی هەیە'],['استبدال الكل','Replace all','گۆڕینی هەمووی'],
 ['لصق أسئلة (كل سطر: السؤال | A | B | C | D | رقم الصحيح 1-4 | الدرجة)','Paste questions (each line: Question | A | B | C | D | correct number 1-4 | Points)','لکاندنی پرسیار (هەر دێڕێک: پرسیار | A | B | C | D | ژمارەی ڕاست ١-٤ | نمرە)'],
 ['لصق أسئلة (كل سطر: السؤال | الإجابة | الدرجة)','Paste questions (each line: Question | Answer | Points)','لکاندنی پرسیار (هەر دێڕێک: پرسیار | وەڵام | نمرە)'],
@@ -789,15 +817,15 @@ function draw(){const s=cv.width,c=s/2,R=c*.95,L=avail(),n=L.length;cx.clearRect
 if(!n){cx.beginPath();cx.arc(c,c,R,0,TAU);cx.fillStyle='#E5EAEB';cx.fill();cx.fillStyle='#334155';cx.textAlign='center';cx.font=`800 ${s*.055}px Vazirmatn, "Noto Sans Arabic", sans-serif`;cx.fillText(T('لا أسئلة متاحة'),c,c+s*.02);return}
 const a=TAU/n;for(let i=0;i<n;i++){let k=i%PAL.length;if(i===n-1&&n>1&&k===0)k=3;cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,R,rot+i*a,rot+(i+1)*a);cx.closePath();
 const g=cx.createRadialGradient(c,c,R*.15,c,c,R);g.addColorStop(0,PAL[k]+'cc');g.addColorStop(1,PAL[k]);cx.fillStyle=g;cx.fill();cx.strokeStyle='#FFFFFF';cx.lineWidth=Math.max(2,s*.0045);cx.stroke();
-cx.save();cx.translate(c,c);cx.rotate(rot+(i+.5)*a);cx.fillStyle='#FFFFFF';cx.textAlign='right';cx.textBaseline='middle';cx.font=`800 ${Math.min(s*.046,R*a*.56)}px Vazirmatn, "Noto Sans Arabic", sans-serif`;cx.shadowColor='rgba(22,37,43,0.4)';cx.shadowBlur=4;cx.fillText(String(M().qs.indexOf(L[i])+1),R*.91,0);cx.restore()}
-cx.beginPath();cx.arc(c,c,R*.22,0,TAU);cx.fillStyle='#FFFFFF';cx.fill()}
+cx.save();cx.translate(c,c);cx.rotate(rot+(i+.5)*a);cx.fillStyle='#FFFFFF';cx.textAlign='center';cx.textBaseline='middle';cx.font=`800 ${Math.min(s*.048,R*a*.52)}px Vazirmatn, "Noto Sans Arabic", sans-serif`;cx.shadowColor='rgba(22,37,43,0.4)';cx.shadowBlur=4;cx.fillText(String(M().qs.indexOf(L[i])+1),R*.75,0);cx.restore()}
+cx.beginPath();cx.arc(c,c,R*.24,0,TAU);cx.fillStyle='#FFFFFF';cx.fill()}
 function spin(){if(spinning||$('#qm').classList.contains('on'))return;if(!M().groups.length){toast('أضف مجموعة أولًا من الإعدادات');return}const L=avail();if(!L.length){toast('لا توجد أسئلة متاحة لهذه المجموعة');return}
 spinning=true;$('#spin').disabled=true;const n=L.length,a=TAU/n,t=Math.floor(Math.random()*n),tg=((-Math.PI/2-(t+.5)*a+(Math.random()-.5)*a*.7)%TAU+TAU)%TAU,cur=((rot%TAU)+TAU)%TAU;
 const tot=TAU*(6+Math.floor(Math.random()*3))+((tg-cur+TAU)%TAU),st=rot,t0=performance.now();let last=-1;
 (function f(now){const p=Math.min(1,(now-t0)/5500),e=1-Math.pow(1-p,4);rot=st+tot*e;const idx=Math.floor((((-Math.PI/2-rot)%TAU)+TAU)%TAU/a);if(idx!==last){last=idx;beep(900,.04,'square',.05)}draw();
 if(p<1)requestAnimationFrame(f);else{spinning=false;$('#spin').disabled=false;snap();M().used.push(L[t].id);save();ui();openQ(L[t])}})(t0)}
 $('#spin').onclick=$('#spin2').onclick=cv.onclick=spin;
-new ResizeObserver(size).observe($('#wa'));
+new ResizeObserver(()=>requestAnimationFrame(size)).observe($('#wa'));
 
 /* ===== الأرقام ===== */
 const nb=$('#nb');
@@ -808,8 +836,8 @@ Q.forEach((x,i)=>{const used=M().used.includes(x.id),g=M().groups.find(y=>y.id==
 E('span',null,i+1,b);if(S.showPts!==false&&!used)E('small',null,x.p+' ⭐'+(g?' '+g.av:''),b);
 b.onclick=()=>{if(used){toast('هذا السؤال استُخدم');return}if(!M().groups.length){toast('أضف مجموعة أولًا من الإعدادات');return}if($('#qm').classList.contains('on'))return;
 if(g)M().turn=M().groups.indexOf(g);snap();M().used.push(x.id);save();ui();openQ(x)}})}
-new ResizeObserver(()=>{if(S.mode==='numbers')buildNB()}).observe(nb);
-new ResizeObserver(()=>{if(S.mode==='quiz'&&!GS.q)buildQZ()}).observe($('#qz'));
+new ResizeObserver(()=>requestAnimationFrame(()=>{if(S.mode==='numbers')buildNB()})).observe(nb);
+new ResizeObserver(()=>requestAnimationFrame(()=>{if(S.mode==='quiz'&&!GS.q)buildQZ()})).observe($('#qz'));
 
 /* ===== Gameshow ===== */
 let GS={q:null,hid:[],aud:null,lock:false,t:0,tt:0,iv:null,pick:-1};

@@ -108,8 +108,17 @@ function renderHomeDashboard() {
     noteEl.classList.toggle('hidden', !noteTxt);
   }
   if (dateEl) {
-    const locale = currentAppLang === 'en' ? 'en-US' : 'ar-IQ';
-    dateEl.textContent = new Date().toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const now = new Date();
+    if (currentAppLang === 'ckb') {
+      const kuDays = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+      const kuMonths = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'];
+      dateEl.dir = 'rtl';
+      dateEl.textContent = `${kuDays[now.getDay()]}، ${now.getDate()}ی ${kuMonths[now.getMonth()]}ی ${now.getFullYear()}`;
+    } else {
+      const locale = currentAppLang === 'en' ? 'en-US' : 'ar-IQ';
+      dateEl.dir = currentAppLang === 'en' ? 'ltr' : 'rtl';
+      dateEl.textContent = now.toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
   }
   if (activeChip) activeChip.textContent = cls.title;
 

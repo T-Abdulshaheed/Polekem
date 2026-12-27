@@ -22,7 +22,7 @@
   --shadow-card: 0 4px 20px -6px rgba(16, 42, 67, 0.06), 0 1px 3px rgba(16, 42, 67, 0.03);
   --shadow-hover: 0 12px 28px -10px rgba(37, 99, 235, 0.16), 0 4px 10px -4px rgba(16, 42, 67, 0.06);
   --sidebar-w: 264px;
-  --sidebar-collapsed-w: 76px;
+  --sidebar-collapsed-w: 80px;
 }
 
 html.dark {
@@ -189,8 +189,11 @@ html[lang="en"] body {
     padding-inline: 0.5rem;
   }
   body.sidebar-collapsed #nav-drawer .sb-header-row {
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    padding-inline: 0.75rem;
+    gap: 0.625rem;
+    padding: 0.875rem 0.5rem;
   }
   body.sidebar-collapsed #nav-drawer .sb-footer-grid {
     grid-template-columns: 1fr;
@@ -662,7 +665,9 @@ html.dark .tk-a4-sheet .bg-slate-50\/70 {
   #class-modal input {
     font-size: 16px;
   }
-  #app-shell .smart-btn { min-height: 40px; }
+  #app-shell .smart-btn { min-height: 36px; }
+  #app-content-column > header .smart-btn { min-height: 36px; }
+  #app-content-column { overflow-x: hidden; }
   #wheel-stage { min-height: 270px; }
   #main-workspace { padding: 0.625rem 0.625rem 0.75rem; }
 }

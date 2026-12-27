@@ -374,6 +374,9 @@ function renderNotificationsCenter() {
     badge.textContent = String(unreadCount);
     badge.classList.toggle('hidden', unreadCount === 0);
   }
+  document.querySelectorAll('.notif-mobile-dot').forEach(dot => {
+    dot.classList.toggle('hidden', unreadCount === 0);
+  });
   if (markAllBtn) {
     markAllBtn.classList.toggle('hidden', unreadCount === 0);
   }
@@ -413,7 +416,7 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#global-search-wrap')) {
     document.getElementById('global-search-results')?.classList.add('hidden');
   }
-  if (!e.target.closest('#notifications-wrap')) {
+  if (!e.target.closest('#notifications-wrap') && !e.target.closest('[onclick*="toggleNotificationsPopover"]')) {
     document.getElementById('notifications-popover')?.classList.add('hidden');
   }
 });

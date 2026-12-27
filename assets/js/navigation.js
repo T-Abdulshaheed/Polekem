@@ -105,6 +105,37 @@ function applyFreemiumNavUI(isPro) {
 }
 window.applyFreemiumNavUI = applyFreemiumNavUI;
 
+const tabNavHistory = [];
+let __isNavigatingBack = false;
+
+function updateHeaderBackBtnUI() {
+  const backBtn = document.getElementById('header-back-btn');
+  if (!backBtn) return;
+  const onHome = typeof appState !== 'undefined' && appState.activeTab === 'home';
+  const show = !onHome || tabNavHistory.length > 0;
+  backBtn.classList.toggle('hidden', !show);
+  backBtn.classList.toggle('flex', show);
+}
+
+function navigateBackTab() {
+  if (appState.activeTab === 'teacher-tools' && typeof currentToolkitView !== 'undefined' && currentToolkitView !== 'hub') {
+    openToolkitView('hub');
+    return;
+  }
+  while (tabNavHistory.length > 0) {
+    const prev = tabNavHistory.pop();
+    if (prev && prev !== appState.activeTab && TAB_TITLES[prev]) {
+      __isNavigatingBack = true;
+      try { switchTab(prev); } finally { __isNavigatingBack = false; }
+      return;
+    }
+  }
+  if (appState.activeTab !== 'home') {
+    __isNavigatingBack = true;
+    try { switchTab('home'); } finally { __isNavigatingBack = false; }
+  }
+}
+
 function switchTab(tabName) {
   if (!TAB_TITLES[tabName]) tabName = window.__isProAccount ? 'home' : 'roster';
   if (tabName === 'posts' && currentAppLang !== 'ckb') tabName = window.__isProAccount ? 'home' : 'roster';
@@ -113,6 +144,11 @@ function switchTab(tabName) {
     tabName = 'activate';
   }
 
+  const prevTab = appState.activeTab;
+  if (!__isNavigatingBack && prevTab && prevTab !== tabName && TAB_TITLES[prevTab]) {
+    tabNavHistory.push(prevTab);
+    if (tabNavHistory.length > 30) tabNavHistory.shift();
+  }
   appState.activeTab = tabName;
   if (!['home', 'activate', 'settings'].includes(tabName)) {
     const rec = Array.isArray(appState.recentTabs) ? appState.recentTabs : [];
@@ -200,6 +236,7 @@ function switchTab(tabName) {
     if (typeof renderTeacherToolkit === 'function') renderTeacherToolkit();
   }
 
+  updateHeaderBackBtnUI();
   refreshLucideIcons();
 }
 

@@ -350,6 +350,11 @@
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
+          <button id="header-back-btn" type="button" onclick="playUiClick('action'); navigateBackTab();" aria-label="گەڕانەوە" title="گەڕانەوە"
+            class="hidden smart-btn w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-calm-ink border border-slate-200 flex items-center justify-center shrink-0">
+            <i id="header-back-icon" data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
           <div class="min-w-0">
             <div id="header-breadcrumb-wrap" class="hidden items-center gap-1 text-[11px] font-bold text-calm-muted leading-none mb-0.5">
               <button type="button" id="header-breadcrumb-parent" class="hover:text-saas-blue hover:underline"></button>
@@ -399,9 +404,15 @@
               <span id="notif-count-badge" class="hidden absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
             </button>
             <div id="notifications-popover" class="topbar-popover hidden absolute top-full mt-2 w-80 max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 z-50 animate-pop">
-              <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100">
                 <span class="text-xs font-black text-calm-ink">ناوەندی ئاگادارکردنەوەکان</span>
-                <button type="button" onclick="document.getElementById('notifications-popover').classList.add('hidden');" class="text-xs font-bold text-calm-muted hover:text-calm-ink">✕</button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="notif-mark-all-btn" onclick="markAllNotificationsRead();"
+                    class="text-[11px] font-black text-saas-blue hover:underline">
+                    هەمووی خوێندرایەوە
+                  </button>
+                  <button type="button" onclick="document.getElementById('notifications-popover').classList.add('hidden');" class="text-xs font-bold text-calm-muted hover:text-calm-ink">✕</button>
+                </div>
               </div>
               <div id="notifications-list" class="space-y-1 max-h-72 overflow-y-auto"></div>
             </div>

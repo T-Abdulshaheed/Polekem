@@ -272,6 +272,7 @@ html[dir="ltr"] .lang-menu-pop,
 html[dir="ltr"] .topbar-popover { right: 0; left: auto; }
 html[dir="ltr"] .cert-footer-sig { text-align: left; }
 html[dir="ltr"] .cert-footer-date { text-align: right; }
+html[dir="ltr"] #header-back-icon { transform: scaleX(-1); }
 
 /* ==================== COMPREHENSIVE DARK MODE SUPPORT ==================== */
 html.dark .bg-white,

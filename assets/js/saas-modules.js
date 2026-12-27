@@ -227,11 +227,37 @@ function toggleNotificationsPopover(ev) {
   }
 }
 
-function renderNotificationsCenter() {
-  const list = document.getElementById('notifications-list');
-  const badge = document.getElementById('notif-count-badge');
+const NOTIF_STATE_KEY = 'polakam_notif_state_v1';
+
+function getNotifState() {
+  try {
+    const raw = localStorage.getItem(NOTIF_STATE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        readIds: Array.isArray(p.readIds) ? p.readIds : [],
+        dismissedIds: Array.isArray(p.dismissedIds) ? p.dismissedIds : []
+      };
+    }
+  } catch (e) {}
+  return { readIds: [], dismissedIds: [] };
+}
+
+function saveNotifState(st) {
+  try {
+    localStorage.setItem(NOTIF_STATE_KEY, JSON.stringify({
+      readIds: (st.readIds || []).slice(-120),
+      dismissedIds: (st.dismissedIds || []).slice(-120)
+    }));
+  } catch (e) {}
+}
+
+function buildCurrentNotifications() {
   const s = ensureSaasState();
   const today = getTodayIsoDate();
+  const st = getNotifState();
+  const dismissedSet = new Set(st.dismissedIds);
+  const readSet = new Set(st.readIds);
   const items = [];
 
   // Overdue homework alerts
@@ -239,15 +265,23 @@ function renderNotificationsCenter() {
     if (!hw.dueDate || hw.dueDate >= today) return false;
     const cls = (appState.classes || []).find(c => c.id === hw.classId);
     if (!cls) return false;
-    return cls.students.some(st => (hw.completions || {})[st.id] !== 'done');
+    return cls.students.some(stu => (hw.completions || {})[stu.id] !== 'done');
   });
   overdue.forEach(hw => {
+    const id = `overdue_${hw.id}_${today}`;
+    if (dismissedSet.has(id)) return;
     items.push({
+      id,
+      unread: !readSet.has(id),
       tone: 'rose',
       icon: 'alert-circle',
       title: t('ئەرکی دواکەوتوو'),
       detail: `${hw.title} (${hw.dueDate})`,
-      onclick: `document.getElementById('notifications-popover')?.classList.add('hidden'); activeHomeworkId='${escapeHtml(hw.id)}'; switchTab('homework');`
+      action: () => {
+        document.getElementById('notifications-popover')?.classList.add('hidden');
+        activeHomeworkId = hw.id;
+        switchTab('homework');
+      }
     });
   });
 
@@ -255,30 +289,93 @@ function renderNotificationsCenter() {
   const activeCls = getActiveClass();
   const attToday = getGlobalAttendanceSummaryForDate(today);
   if (activeCls && activeCls.students.length > 0 && attToday.recorded === 0) {
-    items.push({
-      tone: 'amber',
-      icon: 'calendar-check',
-      title: t('تۆمارکردنی ئامادەبوونی ئەمڕۆ'),
-      detail: activeCls.title,
-      onclick: `document.getElementById('notifications-popover')?.classList.add('hidden'); switchTab('attendance');`
-    });
+    const id = `att_${activeCls.id}_${today}`;
+    if (!dismissedSet.has(id)) {
+      items.push({
+        id,
+        unread: !readSet.has(id),
+        tone: 'amber',
+        icon: 'calendar-check',
+        title: t('تۆمارکردنی ئامادەبوونی ئەمڕۆ'),
+        detail: activeCls.title,
+        action: () => {
+          document.getElementById('notifications-popover')?.classList.add('hidden');
+          switchTab('attendance');
+        }
+      });
+    }
   }
 
-  // Recent 4 activities
-  s.activityLog.slice(0, 4).forEach(act => {
+  // Recent 5 real activities
+  s.activityLog.slice(0, 5).forEach(act => {
+    const id = `act_${act.id}`;
+    if (dismissedSet.has(id)) return;
     items.push({
+      id,
+      unread: !readSet.has(id),
       tone: 'blue',
       icon: act.icon || 'activity',
       title: t(act.title),
       detail: `${act.detail} • ${formatTimeAgo(act.timestamp)}`,
-      onclick: `document.getElementById('notifications-popover')?.classList.add('hidden');`
+      action: () => {
+        document.getElementById('notifications-popover')?.classList.add('hidden');
+      }
     });
   });
 
-  const alertCount = overdue.length + (activeCls && activeCls.students.length > 0 && attToday.recorded === 0 ? 1 : 0);
+  return items;
+}
+
+function openNotificationItem(idx) {
+  const item = window.__currentNotifItems && window.__currentNotifItems[idx];
+  if (!item) return;
+  const st = getNotifState();
+  if (!st.readIds.includes(item.id)) {
+    st.readIds.push(item.id);
+    saveNotifState(st);
+  }
+  renderNotificationsCenter();
+  if (typeof item.action === 'function') item.action();
+}
+
+function dismissNotificationItem(idx, ev) {
+  if (ev) ev.stopPropagation();
+  const item = window.__currentNotifItems && window.__currentNotifItems[idx];
+  if (!item) return;
+  const st = getNotifState();
+  if (!st.dismissedIds.includes(item.id)) st.dismissedIds.push(item.id);
+  if (!st.readIds.includes(item.id)) st.readIds.push(item.id);
+  saveNotifState(st);
+  playUiClick('action');
+  renderNotificationsCenter();
+}
+
+function markAllNotificationsRead() {
+  const items = buildCurrentNotifications();
+  const st = getNotifState();
+  items.forEach(it => {
+    if (!st.readIds.includes(it.id)) st.readIds.push(it.id);
+  });
+  saveNotifState(st);
+  playUiClick('success');
+  renderNotificationsCenter();
+  showToast('هەموو ئاگادارکردنەوەکان وەک خوێندراوە دیاری کران ✓');
+}
+
+function renderNotificationsCenter() {
+  const list = document.getElementById('notifications-list');
+  const badge = document.getElementById('notif-count-badge');
+  const markAllBtn = document.getElementById('notif-mark-all-btn');
+  const items = buildCurrentNotifications();
+  window.__currentNotifItems = items;
+
+  const unreadCount = items.filter(it => it.unread).length;
   if (badge) {
-    badge.textContent = String(alertCount);
-    badge.classList.toggle('hidden', alertCount === 0);
+    badge.textContent = String(unreadCount);
+    badge.classList.toggle('hidden', unreadCount === 0);
+  }
+  if (markAllBtn) {
+    markAllBtn.classList.toggle('hidden', unreadCount === 0);
   }
 
   if (!list) return;
@@ -290,16 +387,23 @@ function renderNotificationsCenter() {
       amber: 'bg-amber-50 text-amber-600',
       blue: 'bg-calm-tealSoft text-calm-teal'
     };
-    list.innerHTML = items.map(it => `
-      <button type="button" onclick="${it.onclick}" class="w-full text-start p-3 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 transition">
-        <span class="w-8 h-8 rounded-xl ${toneMap[it.tone] || toneMap.blue} flex items-center justify-center shrink-0">
-          <i data-lucide="${it.icon}" class="w-4 h-4"></i>
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-xs font-black text-calm-ink truncate" data-no-i18n="1">${escapeHtml(it.title)}</span>
-          <span class="block text-[11px] font-semibold text-calm-muted truncate mt-0.5" data-no-i18n="1">${escapeHtml(it.detail)}</span>
-        </span>
-      </button>
+    list.innerHTML = items.map((it, idx) => `
+      <div class="group flex items-start gap-2 p-2.5 rounded-xl transition ${it.unread ? 'bg-blue-50/60 border border-blue-200/70' : 'hover:bg-slate-50 border border-transparent'}">
+        <button type="button" onclick="openNotificationItem(${idx});" class="flex-1 min-w-0 text-start flex items-start gap-2.5">
+          <span class="w-8 h-8 rounded-xl ${toneMap[it.tone] || toneMap.blue} flex items-center justify-center shrink-0 relative">
+            <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+            ${it.unread ? '<span class="w-2 h-2 rounded-full bg-saas-blue absolute -top-0.5 -end-0.5 ring-2 ring-white"></span>' : ''}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs ${it.unread ? 'font-black' : 'font-bold'} text-calm-ink truncate" data-no-i18n="1">${escapeHtml(it.title)}</span>
+            <span class="block text-[11px] font-semibold text-calm-muted truncate mt-0.5" data-no-i18n="1">${escapeHtml(it.detail)}</span>
+          </span>
+        </button>
+        <button type="button" onclick="dismissNotificationItem(${idx}, event);" aria-label="${escapeHtml(t('سڕینەوە'))}" title="${escapeHtml(t('سڕینەوە'))}"
+          class="smart-btn w-6 h-6 rounded-lg text-calm-muted hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center shrink-0 mt-1">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
     `).join('');
   }
   refreshLucideIcons();

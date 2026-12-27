@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polakam-pwa-v9';
+const CACHE_NAME = 'polakam-pwa-v10';
 const CORE_ASSETS = [
   './',
   './app.html',

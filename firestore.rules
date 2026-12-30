@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function mine(uid) { return signed() && request.auth.uid == uid; }
+    function admin() {
+      return signed() && (request.auth.token.get('admin', false) == true ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true));
+    }
+    function expiry(s) {
+      return s.get('startsAt', s.activatedAt) + duration.value(s.get('durationDays',365) * 86400, 's');
+    }
+    function entitled(uid) {
+      let path = /databases/$(database)/documents/subscriptions/$(uid);
+      return (exists(path) && get(path).data.status == 'active' && expiry(get(path).data) > request.time) || admin();
+    }
+    match /admins/{uid} {
+      allow get: if mine(uid);
+      // No client writes. Provision admins in a trusted environment.
+    }
+    match /userData/{uid} {
+      function validSnapshot() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['snapshotJson','revision','updatedAt','lastWriter'])
+          && d.snapshotJson is string && d.snapshotJson.size() <= 980000
+          && d.lastWriter is string && d.lastWriter.size() <= 64
+          && d.updatedAt == request.time && d.revision is int;
+      }
+      allow get: if mine(uid) && entitled(uid);
+      allow create: if mine(uid) && entitled(uid) && validSnapshot() && request.resource.data.revision == 1;
+      allow update: if mine(uid) && entitled(uid) && validSnapshot()
+        && request.resource.data.revision == resource.data.get('revision',1) + 1;
+    }
+    function planMatches(plan, days) {
+      return (plan=='monthly' && days==30) || (plan=='quarterly' && days==90) || (plan=='annual' && days==365);
+    }
+    match /activationCodes/{code} {
+      function consume() {
+        let d=request.resource.data;
+        let after=getAfter(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data;
+        return resource.data.used == false && resource.data.revoked == false
+          && d.diff(resource.data).affectedKeys().hasOnly(['used','usedAt','usedByUid','usedByEmail'])
+          && d.used == true && d.usedAt==request.time && d.usedByUid==request.auth.uid
+          && d.usedByEmail==request.auth.token.email && after.code==code && after.activatedAt==request.time;
+      }
+      allow list: if admin();
+      allow get: if admin() || (signed() && resource.data.used==false && resource.data.revoked==false);
+      allow create: if admin() && request.resource.data.code==code && request.resource.data.used==false
+        && request.resource.data.revoked==false && planMatches(request.resource.data.plan,request.resource.data.durationDays);
+      allow update: if (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revoked']))
+        || (signed() && consume());
+      allow delete: if admin();
+    }
+    match /subscriptions/{uid} {
+      function redeem() {
+        let d=request.resource.data;
+        let path=/databases/$(database)/documents/activationCodes/$(d.code);
+        let before=get(path).data;
+        let after=getAfter(path).data;
+        return d.keys().hasOnly(['uid','email','code','plan','durationDays','status','activatedAt','startsAt'])
+          && d.code is string && d.code.matches('^[A-Z0-9-]{4,64}$')
+          && d.uid==uid && d.email==request.auth.token.email && d.status=='active'
+          && d.activatedAt==request.time && planMatches(d.plan,d.durationDays)
+          && d.durationDays==before.get('durationDays',365)
+          && before.used==false && before.revoked==false && after.used==true
+          && after.usedByUid==uid && after.usedAt==request.time;
+      }
+      allow get: if mine(uid) || admin();
+      allow list: if admin();
+      allow create: if mine(uid) && redeem() && request.resource.data.startsAt==request.time;
+      allow update: if (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status in ['active','suspended'])
+        || (mine(uid) && resource.data.status!='suspended' && redeem()
+          && request.resource.data.startsAt==(expiry(resource.data)>request.time ? expiry(resource.data) : request.time));
+    }
+    match /posts/{id} {
+      allow read: if admin() || (signed() && resource.data.status=='published');
+      allow write: if admin();
+    }
+    match /sections/{id} {
+      allow read: if signed();
+      allow write: if admin();
+    }
+    match /feedback/{id} {
+      allow read: if admin() || mine(resource.data.uid);
+      allow create: if mine(request.resource.data.uid) && request.resource.data.email==request.auth.token.email
+        && request.resource.data.keys().hasOnly(['uid','email','teacherName','school','type','section','message','lang','status','createdAt'])
+        && request.resource.data.message is string && request.resource.data.message.size()>=5
+        && request.resource.data.message.size()<=2000 && request.resource.data.status=='new'
+        && request.resource.data.createdAt==request.time;
+      allow update,delete: if admin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

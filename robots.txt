@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-Disallow: /app.html
-Disallow: /arena.html
-
-Sitemap: https://polekem.shahidsenamoky.workers.dev/sitemap.xml
